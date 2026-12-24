@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lens by N — Studio</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4A0E1E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{
+  --wine:#4A0E1E;--wine-2:#6E1832;--ink:#1B0C12;--cream:#FAF6F1;--cream-2:#F2EAE1;
+  --rose:#E9C7C1;--gold:#B98A3E;--muted:#8A6E76;
+  --line:rgba(27,12,18,.14);--line-2:rgba(27,12,18,.07);
+  --ok:#2F6B4F;--bad:#9B2C2C;
+  --display:'Marcellus',Georgia,serif;--body:'Figtree',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.mono{font:500 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+[hidden]{display:none!important}
+
+/* ---------- login ---------- */
+#login{min-height:100vh;display:grid;place-items:center;padding:28px}
+.card-login{width:min(420px,100%);border:1px solid var(--line);background:#fff;padding:clamp(28px,5vw,44px)}
+.loginmark{width:56px;height:auto;display:block;margin-bottom:22px}
+.card-login h1{font-family:var(--display);font-size:30px;margin:0 0 6px}
+.card-login .sub{font:500 10px/1.5 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+.field{display:grid;gap:7px;margin-bottom:16px}
+.field span{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+input,textarea,select{
+  width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:0;
+  background:var(--cream);font-size:16px;transition:border-color .2s var(--ease);
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--wine)}
+textarea{resize:vertical;min-height:80px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 22px;border:1px solid var(--wine);border-radius:999px;
+  background:var(--wine);color:var(--cream);cursor:pointer;
+  font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  transition:all .25s var(--ease);white-space:nowrap;
+}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--wine)}
+.btn.ghost:hover{background:var(--wine);color:var(--cream)}
+.btn.sm{min-height:34px;padding:0 13px;font-size:10px;letter-spacing:.1em}
+.btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+.btn.danger:hover{background:var(--bad);color:#fff;border-color:var(--bad)}
+.err{font-size:13px;color:var(--bad);margin-top:12px;min-height:18px}
+.ok{font-size:13px;color:var(--ok);margin-top:12px;min-height:18px}
+
+/* ---------- shell ---------- */
+#app{min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 clamp(16px,3vw,32px);height:64px;border-bottom:1px solid var(--line);
+  background:#fff;position:sticky;top:0;z-index:40;
+}
+.topbar .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:19px}
+.topbar .brand img{width:26px;height:auto;flex:none}
+.topbar .brand small{display:block;font:500 8px/1 var(--mono);letter-spacing:.24em;color:var(--muted);margin-top:4px}
+.topbar .right{display:flex;align-items:center;gap:10px}
+.who{font:500 10px/1 var(--mono);letter-spacing:.1em;color:var(--muted);display:none}
+@media(min-width:760px){.who{display:block}}
+
+.body{display:grid;gap:0}
+@media(min-width:900px){.body{grid-template-columns:212px 1fr}}
+.side{border-right:1px solid var(--line);background:#fff;padding:18px 12px;display:flex;gap:4px;overflow-x:auto}
+@media(min-width:900px){.side{flex-direction:column;overflow:visible}}
+.tab{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;border:0;background:none;
+  cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;border-radius:2px;transition:all .2s var(--ease);
+}
+.tab:hover{color:var(--ink);background:var(--cream-2)}
+.tab[aria-selected=true]{color:var(--cream);background:var(--wine)}
+.main{padding:clamp(20px,3.5vw,40px);max-width:1180px}
+
+.panel{display:none}
+.panel.on{display:block}
+.panel h2{font-family:var(--display);font-size:26px;margin:0 0 6px}
+.panel .lead{color:var(--muted);font-size:14px;margin-bottom:26px;max-width:60ch}
+
+/* ---------- dropzone ---------- */
+.drop{
+  border:1.5px dashed var(--line);background:#fff;padding:clamp(28px,6vw,58px);
+  text-align:center;transition:all .25s var(--ease);cursor:pointer;
+}
+.drop:hover,.drop.over{border-color:var(--wine);background:#fffaf8}
+.drop .big{font-family:var(--display);font-size:clamp(20px,3vw,27px);margin-bottom:8px}
+.drop .sm{font:500 10px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.drop input{display:none}
+.queue{margin-top:22px;display:grid;gap:8px}
+.qitem{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;padding:10px 14px}
+.qitem .nm{flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qitem .st{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.qitem .st.done{color:var(--ok)}
+.qitem .st.fail{color:var(--bad)}
+.qitem .bar{width:80px;height:3px;background:var(--line);overflow:hidden}
+.qitem .bar i{display:block;height:100%;width:0;background:var(--wine);transition:width .2s linear}
+
+/* ---------- library ---------- */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+.item{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.item .th{position:relative;background:var(--cream-2);aspect-ratio:4/5;overflow:hidden}
+.item .th img,.item .th video{width:100%;height:100%;object-fit:cover}
+.item .badge{
+  position:absolute;top:8px;left:8px;font:500 9px/1 var(--mono);letter-spacing:.12em;
+  text-transform:uppercase;padding:5px 8px;background:var(--ink);color:var(--cream);
+}
+.item .badge.vid{background:var(--wine)}
+.item .off{position:absolute;inset:0;background:rgba(250,246,241,.72);display:grid;place-items:center;
+  font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.item .meta{padding:12px;display:grid;gap:9px;border-top:1px solid var(--line-2)}
+.item input,.item textarea{min-height:38px;padding:8px 10px;font-size:13px;background:var(--cream)}
+.item textarea{min-height:56px;resize:vertical}
+.item .acts{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.item .acts .sp{flex:1}
+.tog{display:flex;align-items:center;gap:7px;font:500 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.tog input{width:16px;height:16px;min-height:0;accent-color:var(--wine);margin:0}
+
+/* ---------- hero panel ---------- */
+.pair{display:grid;gap:20px}
+@media(min-width:700px){.pair{grid-template-columns:1fr 1fr}}
+.pick{border:1px solid var(--line);background:#fff;padding:18px}
+.pick h3{font-family:var(--display);font-size:19px;margin:0 0 4px}
+.pick p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.pick .prev{aspect-ratio:4/5;background:var(--cream-2);overflow:hidden;margin-bottom:14px;position:relative}
+.pick .prev img{width:100%;height:100%;object-fit:cover}
+.pick .prev .none{position:absolute;inset:0;display:grid;place-items:center;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- misc ---------- */
+.note{border-left:2px solid var(--gold);background:#fff;padding:14px 18px;font-size:13px;color:#4A3A40;margin-bottom:24px}
+.note b{color:var(--ink)}
+.grid2{display:grid;gap:14px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.empty{border:1px dashed var(--line);padding:44px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- ============================ LOGIN ============================ -->
+<div id="login">
+  <div class="card-login">
+    <img class="loginmark" src="assets/mark.png" alt="" aria-hidden="true">
+    <h1>Studio</h1>
+    <div class="sub">Lens by N · Admin</div>
+    <form id="loginform">
+      <label class="field"><span>Email</span><input id="email" type="email" required autocomplete="email"></label>
+      <label class="field"><span>Password</span><input id="pass" type="password" required autocomplete="current-password"></label>
+      <button class="btn" style="width:100%" id="loginbtn">Sign in</button>
+      <div class="err" id="loginerr" role="alert"></div>
+    </form>
+    <p class="mono" style="margin-top:22px;line-height:1.8;letter-spacing:.1em" id="setupnote"></p>
+  </div>
+</div>
+
+<!-- ============================= APP ============================= -->
+<div id="app" hidden>
+  <div class="topbar">
+    <div class="brand">
+      <img src="assets/mark.png" alt="" aria-hidden="true">
+      <span>Lens by N<small>Studio</small></span>
+    </div>
+    <div class="right">
+      <span class="who" id="who"></span>
+      <a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">View site ↗</a>
+      <button class="btn ghost sm" id="signout">Sign out</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <nav class="side" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-panel="upload">Upload</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="library">Library</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="hero">Hero pair</button>
+    </nav>
+
+    <div class="main">
+      <!-- UPLOAD -->
+      <section class="panel on" id="p-upload">
+        <h2>Add her work</h2>
+        <p class="lead">Drop photographs and videos here. They are compressed automatically and published to the site straight away.</p>
+        <div class="drop" id="drop">
+          <div class="big">Drop files here</div>
+          <div class="sm">or tap to choose · JPG, PNG, MP4, MOV · up to 40 MB each</div>
+          <input type="file" id="file" multiple accept="image/*,video/*">
+        </div>
+        <div class="queue" id="queue"></div>
+        <div class="note" style="margin-top:26px">
+          <b>Tip:</b> short vertical clips (under 20 seconds, under 40 MB) load fastest on phones.
+          Photographs are resized to 2000px on the long edge before upload, so a 6 MB phone photo
+          becomes roughly 400 KB with no visible loss.
+        </div>
+      </section>
+
+      <!-- LIBRARY -->
+      <section class="panel" id="p-library">
+        <h2>Library</h2>
+        <p class="lead">Everything on the site. Edit a title, hide something, or move it up and down.</p>
+        <div class="lib" id="lib"></div>
+        <div class="empty" id="libempty" hidden>Nothing uploaded yet. Use the Upload tab to add her first photograph.</div>
+      </section>
+
+      <!-- HERO -->
+      <section class="panel" id="p-hero">
+        <h2>Hero pair</h2>
+        <p class="lead">The big picture at the top of the site, with a drag-to-compare slider. Upload the same photograph twice — the raw shot and the finished edit.</p>
+        <div class="pair">
+          <div class="pick">
+            <h3>Before</h3>
+            <p>The raw, unedited shot.</p>
+            <div class="prev" id="prevBefore"><span class="none">Not set</span></div>
+            <input type="file" id="heroBefore" accept="image/*" hidden>
+            <button class="btn ghost sm" id="pickBefore">Choose file</button>
+          </div>
+          <div class="pick">
+            <h3>After</h3>
+            <p>The finished, edited shot.</p>
+            <div class="prev" id="prevAfter"><span class="none">Not set</span></div>
+            <input type="file" id="heroAfter" accept="image/*" hidden>
+            <button class="btn ghost sm" id="pickAfter">Choose file</button>
+          </div>
+        </div>
+        <div class="ok" id="heromsg"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+const CFG = window.LENS || {};
+const $ = s => document.querySelector(s);
+const el = (t, p = {}) => Object.assign(document.createElement(t), p);
+const BUCKET = CFG.bucket || 'work';
+const MAX = 40 * 1024 * 1024;
+
+let sb = null;
+if (CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase) {
+  sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+}
+
+/* ------------------------------------------------------------------ setup */
+(function setup() {
+  if (!sb) {
+    $('#setupnote').textContent =
+      'Supabase is not connected yet. Open config.js, paste your Project URL and anon key, then reload this page.';
+  }
+})();
+
+/* ------------------------------------------------------------------ auth */
+$('#loginform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('#loginbtn'), err = $('#loginerr');
+  btn.disabled = true; err.textContent = '';
+  try {
+    const { error } = await sb.auth.signInWithPassword({
+      email: $('#email').value.trim(), password: $('#pass').value
+    });
+    if (error) throw error;
+    await boot();
+  } catch (ex) {
+    err.textContent = ex.message === 'Invalid login credentials'
+      ? 'That email and password do not match.'
+      : (ex.message || 'Could not sign in.');
+    btn.disabled = false;
+  }
+});
+$('#signout').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+/* ------------------------------------------------------------------ tabs */
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.panel));
+  if (t.dataset.panel === 'library') loadLibrary();
+  if (t.dataset.panel === 'hero') loadHero();
+});
+
+/* ------------------------------------------------------------------ utils */
+const pub = p => p ? sb.storage.from(BUCKET).getPublicUrl(p).data.publicUrl : '';
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
+
+function toast(msg, kind) {
+  const n = el('div', { textContent: msg });
+  n.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99;' +
+    'background:' + (kind === 'bad' ? 'var(--bad)' : 'var(--ink)') + ';color:#fff;padding:13px 22px;' +
+    'font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:2px';
+  document.body.append(n);
+  setTimeout(() => n.remove(), 3200);
+}
+
+/* ------------------------------------------------- image / video helpers */
+function loadBitmap(file) {
+  if (window.createImageBitmap) return createImageBitmap(file);
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = rej;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+async function compressImage(file, maxW = 2000, quality = .86) {
+  const bmp = await loadBitmap(file);
+  const w0 = bmp.width || bmp.naturalWidth, h0 = bmp.height || bmp.naturalHeight;
+  const s = Math.min(1, maxW / w0);
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w0 * s));
+  c.height = Math.max(1, Math.round(h0 * s));
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close && bmp.close();
+  return new Promise(r => c.toBlob(r, 'image/jpeg', quality));
+}
+
+function videoPoster(file, at = 1) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const v = document.createElement('video');
+    v.muted = true; v.preload = 'auto'; v.src = url;
+    v.onerror = () => { URL.revokeObjectURL(url); reject(new Error('video')); };
+    v.onloadeddata = () => {
+      v.currentTime = Math.min(at, (v.duration || 1) / 2);
+    };
+    v.onseeked = () => {
+      try {
+        const maxW = 760, s = Math.min(1, maxW / (v.videoWidth || maxW));
+        const c = document.createElement('canvas');
+        c.width = Math.round((v.videoWidth || maxW) * s);
+        c.height = Math.round((v.videoHeight || maxW) * s);
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        c.toBlob(b => { URL.revokeObjectURL(url); b ? resolve(b) : reject(new Error('poster')); }, 'image/jpeg', .8);
+      } catch (e) { URL.revokeObjectURL(url); reject(e); }
+    };
+  });
+}
+
+/* ------------------------------------------------------------------ upload */
+const drop = $('#drop'), fileInput = $('#file');
+drop.onclick = () => fileInput.click();
+fileInput.onchange = () => { handleFiles([...fileInput.files]); fileInput.value = ''; };
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => handleFiles([...e.dataTransfer.files]));
+
+async function handleFiles(files) {
+  const q = $('#queue');
+  for (const f of files) {
+    const isVideo = f.type.startsWith('video/');
+    if (!isVideo && !f.type.startsWith('image/')) { toast('Skipped ' + f.name + ' — not a photo or video', 'bad'); continue; }
+    if (f.size > MAX) { toast('Skipped ' + f.name + ' — over 40 MB', 'bad'); continue; }
+
+    const row = el('div', { className: 'qitem' });
+    const nm = el('span', { className: 'nm', textContent: f.name });
+    const bar = el('div', { className: 'bar' }); const fill = el('i'); bar.append(fill);
+    const st = el('span', { className: 'st', textContent: 'Working' });
+    row.append(nm, bar, st); q.prepend(row);
+
+    try {
+      let blob = f, ext = (f.name.split('.').pop() || 'bin').toLowerCase(), path;
+      if (isVideo) {
+        path = 'videos/' + uid() + '.' + ext;
+      } else {
+        st.textContent = 'Compressing';
+        blob = await compressImage(f); ext = 'jpg';
+        path = 'photos/' + uid() + '.jpg';
+      }
+      st.textContent = 'Uploading';
+      const up = await sb.storage.from(BUCKET).upload(path, blob, {
+        contentType: isVideo ? f.type : 'image/jpeg', upsert: false
+      });
+      if (up.error) throw up.error;
+      fill.style.width = '100%';
+
+      let poster = null;
+      if (isVideo) {
+        st.textContent = 'Poster';
+        try {
+          const pb = await videoPoster(f);
+          const pp = 'posters/' + uid() + '.jpg';
+          const pu = await sb.storage.from(BUCKET).upload(pp, pb, { contentType: 'image/jpeg' });
+          if (!pu.error) poster = pp;
+        } catch (_) { /* poster is optional */ }
+      }
+
+      const ins = await sb.from('media').insert({
+        kind: isVideo ? 'video' : 'photo',
+        title: f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim(),
+        storage_path: path,
+        poster_path: poster,
+        sort_order: Date.now()
+      }).select().single();
+      if (ins.error) throw ins.error;
+
+      st.textContent = 'Live'; st.classList.add('done');
+      setTimeout(() => row.remove(), 2600);
+    } catch (ex) {
+      st.textContent = 'Failed'; st.classList.add('fail');
+      toast('Upload failed: ' + (ex.message || 'unknown'), 'bad');
+    }
+  }
+  loadLibrary();
+}
+
+/* ------------------------------------------------------------------ library */
+let ITEMS = [];
+async function loadLibrary() {
+  const lib = $('#lib');
+  const { data, error } = await sb.from('media').select('*')
+    .order('sort_order', { ascending: true }).order('created_at', { ascending: false });
+  if (error) { toast('Could not load library: ' + error.message, 'bad'); return; }
+  ITEMS = data || [];
+  lib.replaceChildren();
+  $('#libempty').hidden = ITEMS.length > 0;
+
+  ITEMS.forEach((m, i) => {
+    const card = el('div', { className: 'item' });
+    const th = el('div', { className: 'th' });
+    th.append(el('span', { className: 'badge' + (m.kind === 'video' ? ' vid' : ''), textContent: m.kind }));
+    if (m.kind === 'photo') th.append(el('img', { src: pub(m.storage_path), alt: '', loading: 'lazy' }));
+    else if (m.poster_path) th.append(el('img', { src: pub(m.poster_path), alt: '', loading: 'lazy' }));
+    if (!m.published) th.append(el('div', { className: 'off', textContent: 'Hidden' }));
+    card.append(th);
+
+    const meta = el('div', { className: 'meta' });
+    const t = el('input', { value: m.title || '', placeholder: 'Title' });
+    t.onchange = () => patch(m.id, { title: t.value.trim() });
+    const c = el('textarea', { value: m.caption || '', placeholder: 'Caption (optional)' });
+    c.onchange = () => patch(m.id, { caption: c.value.trim() });
+    const u = el('input', { value: m.post_url || '', placeholder: 'TikTok / Instagram link (optional)' });
+    u.onchange = () => patch(m.id, { post_url: u.value.trim() });
+    meta.append(t, c, u);
+    card.append(meta);
+
+    const acts = el('div', { className: 'acts' });
+    const up = el('button', { className: 'btn sm ghost', textContent: '↑' }); up.disabled = i === 0;
+    up.onclick = () => move(i, -1);
+    const dn = el('button', { className: 'btn sm ghost', textContent: '↓' }); dn.disabled = i === ITEMS.length - 1;
+    dn.onclick = () => move(i, 1);
+    const tog = el('label', { className: 'tog' });
+    const cb = el('input', { type: 'checkbox' }); cb.checked = m.published;
+    cb.onchange = () => patch(m.id, { published: cb.checked });
+    tog.append(cb, document.createTextNode('Live'));
+    const del = el('button', { className: 'btn sm danger', textContent: 'Delete' });
+    del.onclick = () => remove(m);
+    acts.append(up, dn, tog, el('span', { className: 'sp' }), del);
+    card.append(acts);
+    lib.append(card);
+  });
+}
+
+async function patch(id, fields) {
+  const { error } = await sb.from('media').update(fields).eq('id', id);
+  if (error) toast('Could not save: ' + error.message, 'bad');
+  else toast('Saved');
+}
+
+async function move(i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= ITEMS.length) return;
+  const next = ITEMS.slice();
+  [next[i], next[j]] = [next[j], next[i]];
+  // Renumber the whole list so the order is always strict, even if two items
+  // happened to share a sort_order.
+  await Promise.all(next.map((m, k) =>
+    sb.from('media').update({ sort_order: k + 1 }).eq('id', m.id)
+  ));
+  loadLibrary();
+}
+
+async function remove(m) {
+  if (!confirm('Delete this ' + m.kind + '? It will disappear from the site.')) return;
+  await sb.storage.from(BUCKET).remove([m.storage_path]);
+  if (m.poster_path) await sb.storage.from(BUCKET).remove([m.poster_path]);
+  const { error } = await sb.from('media').delete().eq('id', m.id);
+  if (error) toast('Could not delete: ' + error.message, 'bad');
+  else { toast('Deleted'); loadLibrary(); }
+}
+
+/* ------------------------------------------------------------------ hero */
+async function loadHero() {
+  const { data } = await sb.from('settings').select('*').eq('key', 'hero').maybeSingle();
+  const v = (data && data.value) || {};
+  paint('#prevBefore', v.before);
+  paint('#prevAfter', v.after);
+}
+function paint(sel, path) {
+  const box = $(sel); box.replaceChildren();
+  if (path) box.append(el('img', { src: pub(path), alt: '' }));
+  else box.append(el('span', { className: 'none', textContent: 'Not set' }));
+}
+async function saveHero(field, file) {
+  const msg = $('#heromsg'); msg.textContent = '';
+  try {
+    const blob = await compressImage(file, 2200, .9);
+    const path = 'hero/' + uid() + '.jpg';
+    const up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/jpeg' });
+    if (up.error) throw up.error;
+    const { data } = await sb.from('settings').select('*').eq('key', 'hero').maybeSingle();
+    const v = Object.assign({}, (data && data.value) || {}, { [field]: path });
+    const { error } = await sb.from('settings').upsert({ key: 'hero', value: v });
+    if (error) throw error;
+    paint(field === 'before' ? '#prevBefore' : '#prevAfter', path);
+    msg.textContent = 'Saved. The site updates immediately.';
+    msg.style.color = 'var(--ok)';
+  } catch (ex) {
+    msg.textContent = 'Could not save: ' + (ex.message || 'unknown');
+    msg.style.color = 'var(--bad)';
+  }
+}
+$('#pickBefore').onclick = () => $('#heroBefore').click();
+$('#pickAfter').onclick = () => $('#heroAfter').click();
+$('#heroBefore').onchange = e => e.target.files[0] && saveHero('before', e.target.files[0]);
+$('#heroAfter').onchange = e => e.target.files[0] && saveHero('after', e.target.files[0]);
+
+/* ------------------------------------------------------------------ boot */
+async function boot() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return;
+  $('#login').hidden = true;
+  $('#app').hidden = false;
+  $('#who').textContent = user.email;
+  loadLibrary();
+}
+
+(async function init() {
+  if (!sb) { $('#loginerr').textContent = 'Supabase is not configured — see config.js.'; $('#loginbtn').disabled = true; return; }
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) boot();
+})();
+}
+</script>
+</body>
+</html>

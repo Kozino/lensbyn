@@ -1,0 +1,21 @@
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependencies (not used by this site, but just in case)
+node_modules/
+
+# Arena upload staging — the original logo file lives here.
+# The derived files are already in assets/, so this is not needed in the repo.
+uploads/
+
+# Logs and scratch
+*.log
+tmp/

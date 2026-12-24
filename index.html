@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lens by N — Photographer, Awka</title>
+<meta name="description" content="Lens by N. Portrait, wedding and fashion photography in Awka, Anambra. Photographed and edited by Nonyelum.">
+<meta name="theme-color" content="#4A0E1E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="mask-icon" href="assets/mark.png" color="#4A0E1E">
+<style>
+/* ==========================================================================
+   LENS BY N — design system
+   ========================================================================== */
+:root{
+  --wine:#4A0E1E;
+  --wine-2:#6E1832;
+  --ink:#1B0C12;
+  --cream:#FAF6F1;
+  --cream-2:#F2EAE1;
+  --rose:#E9C7C1;
+  --gold:#B98A3E;
+  --muted:#8A6E76;
+  --line:rgba(27,12,18,.14);
+  --line-2:rgba(27,12,18,.07);
+  --display:'Marcellus',Georgia,serif;
+  --body:'Figtree',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --rail:0px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+@media(min-width:1100px){:root{--rail:54px}}
+
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding-left:var(--rail);
+  background:var(--cream);color:var(--ink);
+  font:400 17px/1.65 var(--body);
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+img,video,iframe{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+::selection{background:var(--wine);color:var(--cream)}
+
+.wrap{width:min(1280px,100%);margin-inline:auto;padding-inline:clamp(20px,4.5vw,64px)}
+.eyebrow{
+  font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);
+}
+.serif{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7.4vw,96px)}
+h2{font-size:clamp(32px,4.6vw,58px)}
+h3{font-size:clamp(20px,2.2vw,26px)}
+p{margin:0;max-width:60ch}
+
+/* film grain ------------------------------------------------------------- */
+.grain{
+  position:fixed;inset:-50%;z-index:9998;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+  animation:grain 8s steps(6) infinite;
+}
+@keyframes grain{
+  0%,100%{transform:translate(0,0)}
+  20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}
+  60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,1%)}
+}
+
+/* vertical rail ---------------------------------------------------------- */
+.rail{
+  position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:60;
+  display:none;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:22px 0;background:var(--cream);border-right:1px solid var(--line);
+}
+@media(min-width:1100px){.rail{display:flex}}
+.rail .vtext{
+  writing-mode:vertical-rl;font:500 10px/1 var(--mono);
+  letter-spacing:.34em;text-transform:uppercase;color:var(--muted);
+}
+.rail .dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.rail .prog{width:1px;flex:1;margin:18px 0;background:var(--line);position:relative}
+.rail .prog i{position:absolute;top:0;left:0;width:1px;background:var(--wine);height:0}
+
+/* nav -------------------------------------------------------------------- */
+.nav{
+  position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--cream) 88%,transparent);
+  backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line-2);
+}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:13px;font-family:var(--display);font-size:22px;letter-spacing:.02em;line-height:1}
+.brand .mark{width:40px;height:auto;flex:none}
+.brand small{display:block;font:500 9px/1 var(--mono);letter-spacing:.28em;color:var(--muted);margin-top:6px}
+.nav-links{display:none;gap:34px;align-items:center}
+@media(min-width:860px){.nav-links{display:flex}}
+.nav-links a{
+  font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink);padding:8px 0;position:relative;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+  background:var(--wine);transition:width .35s var(--ease);
+}
+.nav-links a:hover::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  min-height:46px;padding:0 24px;border:1px solid var(--wine);border-radius:999px;
+  background:var(--wine);color:var(--cream);
+  font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  cursor:pointer;transition:all .3s var(--ease);white-space:nowrap;
+}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--wine)}
+.btn.ghost:hover{background:var(--wine);color:var(--cream)}
+.btn .arw{transition:transform .3s var(--ease)}
+.btn:hover .arw{transform:translateX(3px)}
+
+/* hero ------------------------------------------------------------------- */
+.hero{padding-block:clamp(40px,6vw,84px) clamp(48px,7vw,96px)}
+.hero-grid{display:grid;gap:clamp(32px,5vw,72px);align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.hero h1 em{font-style:normal;color:var(--wine-2)}
+.hero .lede{margin-top:26px;font-size:clamp(17px,1.6vw,20px);color:#4A3A40;max-width:46ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero .meta{
+  display:flex;flex-wrap:wrap;gap:26px;margin-top:44px;padding-top:26px;
+  border-top:1px solid var(--line);
+}
+.hero .meta div{font:500 10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero .meta b{display:block;font-family:var(--display);font-size:26px;letter-spacing:0;color:var(--ink);margin-top:6px;text-transform:none}
+
+/* before / after frame */
+.frame{position:relative}
+.frame::before{
+  content:"";position:absolute;inset:-14px -14px 14px 14px;border:1px solid var(--gold);
+  opacity:.5;pointer-events:none;
+}
+.ba{
+  position:relative;height:min(74vh,660px);min-height:400px;overflow:hidden;
+  background:var(--cream-2);--x:52%;
+}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.raw{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.raw .dull{filter:saturate(.34) brightness(.68) contrast(.82)}
+.bar{position:absolute;top:0;bottom:0;left:var(--x);width:1px;margin-left:-.5px;background:#fff;pointer-events:none;box-shadow:0 0 18px rgba(0,0,0,.25)}
+.bar::after{
+  content:"";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;
+  border-radius:50%;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M20 17l-8 9 8 9M32 17l8 9-8 9' fill='none' stroke='%234A0E1E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/52px no-repeat;
+  box-shadow:0 4px 22px rgba(0,0,0,.3);
+}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ba:has(input:focus-visible){outline:2px solid var(--wine);outline-offset:4px}
+.tag{position:absolute;bottom:16px;background:rgba(27,12,18,.82);color:var(--cream);font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;padding:7px 12px;pointer-events:none;backdrop-filter:blur(4px)}
+.frame .cap{display:flex;justify-content:space-between;gap:16px;margin-top:22px;font:500 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* marquee ---------------------------------------------------------------- */
+.marquee{border-block:1px solid var(--line);background:var(--cream-2);overflow:hidden;padding-block:16px}
+.marquee .track{display:flex;gap:0;width:max-content;animation:slide 34s linear infinite}
+.marquee span{
+  font:500 11px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;
+  color:var(--wine);padding-inline:26px;white-space:nowrap;
+}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+
+/* work ------------------------------------------------------------------- */
+.work{padding-block:clamp(64px,9vw,120px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:clamp(32px,4vw,56px)}
+.sec-head .idx{font:500 11px/1 var(--mono);letter-spacing:.22em;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
+.card .shot{position:relative;overflow:hidden;background:var(--cream-2)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;transition:transform 1.1s var(--ease),filter .6s var(--ease)}
+.card:hover img{transform:scale(1.045)}
+.card .num{
+  position:absolute;top:12px;left:12px;z-index:2;
+  font:500 10px/1 var(--mono);letter-spacing:.14em;color:var(--cream);
+  background:rgba(27,12,18,.6);padding:6px 9px;backdrop-filter:blur(6px);
+}
+.card .lbl{display:flex;justify-content:space-between;gap:14px;padding-top:12px;border-top:1px solid var(--line-2);margin-top:12px}
+.card .lbl b{font:500 13px/1.4 var(--body);letter-spacing:.01em}
+.card .lbl i{font:500 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-style:normal;white-space:nowrap}
+
+/* film strip ------------------------------------------------------------- */
+.film{padding-block:clamp(64px,9vw,120px);background:var(--ink);color:var(--cream)}
+.film .eyebrow{color:rgba(250,246,241,.55)}
+.film .sec-head h2{color:var(--cream)}
+.strip{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,31%);
+  gap:clamp(14px,1.8vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:20px;margin-top:8px;
+  scrollbar-width:thin;scrollbar-color:var(--wine-2) transparent;
+}
+@media(max-width:700px){.strip{grid-auto-columns:minmax(210px,72%)}}
+.strip::-webkit-scrollbar{height:3px}
+.strip::-webkit-scrollbar-thumb{background:var(--wine-2)}
+.vcard{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
+.vthumb{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.vthumb img{width:100%;aspect-ratio:9/16;object-fit:cover;opacity:.9;transition:opacity .35s var(--ease),transform .8s var(--ease)}
+.vthumb:hover img{opacity:1;transform:scale(1.03)}
+.vthumb .play{
+  position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;
+  background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58'%3E%3Cpath d='M23 17l19 12-19 12z' fill='%234A0E1E'/%3E%3C/svg%3E") center/58px no-repeat;
+  box-shadow:0 6px 26px rgba(0,0,0,.45);transition:transform .3s var(--ease);
+}
+.vthumb:hover .play{transform:scale(1.08)}
+.vcard iframe{width:100%;aspect-ratio:325/578;border:0;background:#000}
+.vcard .vtitle{font:400 14px/1.45 var(--body);color:rgba(250,246,241,.82)}
+.film .hint{margin-top:18px;font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,241,.4)}
+
+/* services --------------------------------------------------------------- */
+.services{padding-block:clamp(64px,9vw,120px)}
+.svc-grid{display:grid;gap:clamp(28px,4vw,64px);margin-top:clamp(32px,4vw,52px)}
+@media(min-width:820px){.svc-grid{grid-template-columns:1fr 1fr}}
+.svc{border-top:1px solid var(--ink);padding-top:22px}
+.svc h3{margin-bottom:10px}
+.svc p{color:#4A3A40;font-size:16px}
+.svc ul{list-style:none;margin:20px 0 0;padding:0}
+.svc li{
+  display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+  border-top:1px solid var(--line-2);font-size:15px;
+}
+.svc li::before{content:"—";color:var(--gold)}
+.svc li span{flex:1}
+
+/* booking ---------------------------------------------------------------- */
+.booking{padding-block:clamp(64px,9vw,120px);background:var(--cream-2)}
+.book-grid{display:grid;gap:clamp(32px,5vw,72px);align-items:start}
+@media(min-width:900px){.book-grid{grid-template-columns:.85fr 1.15fr}}
+.book-side h2{margin-bottom:18px}
+.book-side p{color:#4A3A40}
+.contact-list{margin-top:34px;display:grid;gap:2px}
+.contact-list a{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:15px 0;border-top:1px solid var(--line);transition:padding-left .3s var(--ease);
+}
+.contact-list a:hover{padding-left:8px}
+.contact-list .k{font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.contact-list .v{font-family:var(--display);font-size:18px}
+form{display:grid;gap:20px}
+.row2{display:grid;gap:20px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:8px;font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{
+  width:100%;min-height:50px;padding:13px 15px;
+  border:1px solid var(--line);border-radius:0;background:var(--cream);color:var(--ink);
+  font:400 16px/1.5 var(--body);transition:border-color .25s var(--ease);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine)}
+textarea{resize:vertical;min-height:130px}
+#out{border:1px solid var(--line);background:var(--cream);padding:24px}
+#out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.6 var(--body);margin:0 0 18px;color:var(--ink)}
+#out .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#state{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* footer ----------------------------------------------------------------- */
+footer{background:var(--wine);color:var(--cream);padding-block:clamp(48px,6vw,80px) 32px}
+.foot-top{display:flex;align-items:center;gap:20px;margin-bottom:clamp(30px,4.5vw,52px)}
+.footmark{width:58px;height:auto;flex:none;filter:brightness(0) invert(1);opacity:.92}
+.foot-note{font:500 10px/1.9 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(250,246,241,.62);margin:0}
+.foot-board{margin:0 0 clamp(34px,5vw,58px);max-width:360px}
+.foot-board img{width:100%;border:1px solid rgba(250,246,241,.3)}
+.foot-board figcaption{font:500 9px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:rgba(250,246,241,.45);margin-top:12px}
+.foot-word{font-family:var(--display);font-size:clamp(52px,15vw,190px);line-height:.86;letter-spacing:-.02em;margin:0 0 clamp(28px,4vw,52px)}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;padding-top:26px;border-top:1px solid rgba(250,246,241,.22);font:500 10px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(250,246,241,.7)}
+.foot-grid a{color:var(--cream)}
+
+/* lightbox --------------------------------------------------------------- */
+dialog#box{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%}
+dialog#box::backdrop{background:rgba(15,5,9,.96)}
+.lb{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;padding:clamp(16px,3vw,40px)}
+.lb-stage{display:grid;place-items:center;min-height:0;overflow:hidden}
+.lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.lb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:20px;color:var(--cream)}
+.lb-bar .t{font-family:var(--display);font-size:19px}
+.lb-bar .m{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(250,246,241,.5);margin-top:6px}
+.lb-bar .acts{display:flex;gap:10px;flex-wrap:wrap}
+.lb-bar button,.lb-bar a{
+  min-height:42px;padding:0 18px;border:1px solid rgba(250,246,241,.3);background:transparent;
+  color:var(--cream);font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  cursor:pointer;transition:all .25s var(--ease);display:inline-flex;align-items:center;
+}
+.lb-bar button:hover,.lb-bar a:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+
+/* reveal ----------------------------------------------------------------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .card img{transition:none}
+  .grain{animation:none}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<aside class="rail" aria-hidden="true">
+  <span class="dot"></span>
+  <span class="vtext">Lens by N — Awka, Anambra</span>
+  <span class="prog"><i id="prog"></i></span>
+  <span class="vtext">Est. 2024</span>
+</aside>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img class="mark" src="assets/mark.png" alt="" width="40" height="33" aria-hidden="true">
+      <span>Lens by N<small>Awka · Anambra</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#film">Film</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Book <span class="arw">→</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="rv">
+        <p class="eyebrow">Photographer &amp; Editor · Awka</p>
+        <h1 style="margin-top:20px">Light, held<br><em>still.</em></h1>
+        <p class="lede">Nonyelum photographs your moment and finishes it by hand — the person who saw it is the one who perfects it.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Book a session <span class="arw">→</span></a>
+          <a class="btn ghost" href="#work">See the work</a>
+        </div>
+        <div class="meta">
+          <div>Based in<b>Awka</b></div>
+          <div>Also<b>Editing</b></div>
+          <div>Booking<b>Open</b></div>
+        </div>
+      </div>
+      <div class="rv frame">
+        <div class="ba" id="ba">
+          <span class="tag" style="left:16px">Before</span>
+          <span class="tag" style="right:16px">After</span>
+          <div class="bar"></div>
+          <input type="range" id="slide" min="0" max="100" value="52" aria-label="Compare the photograph before and after editing">
+        </div>
+        <div class="cap"><span>Drag to compare</span><span id="heronote">Sample</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="mq"></div>
+  </div>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <p class="eyebrow">01 — Selected work</p>
+          <h2 style="margin-top:14px">Recent frames</h2>
+        </div>
+        <p class="idx" id="workcount"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- FILM -->
+  <section class="film" id="film">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <p class="eyebrow">02 — In motion</p>
+          <h2 style="margin-top:14px;color:var(--cream)">Watch her work</h2>
+        </div>
+      </div>
+      <div class="strip" id="strip"></div>
+      <p class="hint" id="filmhint"></p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <p class="eyebrow">03 — Services</p>
+          <h2 style="margin-top:14px">Two ways to work together</h2>
+        </div>
+      </div>
+      <div class="svc-grid rv">
+        <div class="svc">
+          <h3>Photography</h3>
+          <p>A session planned around you — the outfit, the light, the final pose.</p>
+          <ul>
+            <li><span>Portraits &amp; birthdays</span></li>
+            <li><span>Weddings &amp; events</span></li>
+            <li><span>Fashion &amp; products</span></li>
+          </ul>
+        </div>
+        <div class="svc">
+          <h3>Photo editing</h3>
+          <p>Already have the pictures? Send them over and have them properly finished.</p>
+          <ul>
+            <li><span>Skin &amp; portrait retouching</span></li>
+            <li><span>Colour &amp; light correction</span></li>
+            <li><span>Background clean-up</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="contact">
+    <div class="wrap book-grid">
+      <div class="book-side rv">
+        <p class="eyebrow">04 — Booking</p>
+        <h2 style="margin-top:14px">Tell Nonyelum<br>what you have<br>in mind</h2>
+        <p>Fill this in and it writes your WhatsApp message for you. Check it, then send.</p>
+        <div class="contact-list" id="contactlist"></div>
+      </div>
+      <div class="rv">
+        <form id="form">
+          <div class="row2">
+            <label for="who">Your name<input id="who" required autocomplete="name"></label>
+            <label for="day">Preferred date<input id="day" type="date"></label>
+          </div>
+          <label for="need">What do you need?
+            <select id="need">
+              <option>A photo session</option>
+              <option>Photo editing</option>
+              <option>Both</option>
+            </select>
+          </label>
+          <label for="msg">Details<textarea id="msg" rows="5" required placeholder="The occasion, the place, how many people"></textarea></label>
+          <button class="btn" style="justify-self:start">Write my message <span class="arw">→</span></button>
+          <div id="out" hidden tabindex="-1">
+            <pre id="text"></pre>
+            <div class="row">
+              <a class="btn" id="wa" target="_blank" rel="noopener">Open in WhatsApp</a>
+              <button type="button" class="btn ghost" id="copy">Copy</button>
+              <span id="state" role="status"></span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <img class="footmark" src="assets/mark.png" alt="" width="58" aria-hidden="true">
+      <p class="foot-note">Photographer &amp; editor<br>Awka, Anambra</p>
+    </div>
+    <figure class="foot-board">
+      <img src="assets/brand-board.png" alt="Lens by N brand board" loading="lazy">
+      <figcaption>Brand board</figcaption>
+    </figure>
+    <p class="foot-word">Lens<br>by N</p>
+    <div class="foot-grid">
+      <span>Awka, Anambra · Nigeria</span>
+      <span id="footsocials"></span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="box" aria-label="Picture viewer">
+  <div class="lb">
+    <div class="lb-stage" id="lbstage"></div>
+    <div class="lb-bar">
+      <div><div class="t" id="lbtitle"></div><div class="m" id="lbmeta"></div></div>
+      <div class="acts">
+        <a id="lbpost" target="_blank" rel="noopener" hidden>Watch on TikTok</a>
+        <button id="lbprev">← Prev</button>
+        <button id="lbnext">Next →</button>
+        <button id="lbclose">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+const CFG = window.LENS || {};
+const $ = s => document.querySelector(s);
+const el = (t, p = {}) => Object.assign(document.createElement(t), p);
+const WA = CFG.whatsapp || '2349120779585';
+
+/* ---- fallback content: the photographs that ship with the site ---------- */
+const SEED_PHOTOS = [
+  { src:'photos/work-01.jpg', title:'Everybody say yellow',        post:'https://www.tiktok.com/@lens.by.n/video/7710893865900789012' },
+  { src:'photos/work-02.jpg', title:'Active for bookings my loves', post:'https://www.tiktok.com/@lens.by.n/video/7720186375210929428' },
+  { src:'photos/work-03.jpg', title:'A little BTS at LENS BY',      post:'https://www.tiktok.com/@lens.by.n/video/7698300508242513173' },
+  { src:'photos/work-04.jpg', title:'My client are the prettiest fr', post:'https://www.tiktok.com/@lens.by.n/video/7710895837848620308' },
+  { src:'photos/work-05.jpg', title:'Na beg I dey beg una',         post:'https://www.tiktok.com/@lens.by.n/video/7721208643466693908' },
+  { src:'photos/work-06.jpg', title:"We're just a DM away",         post:'https://www.tiktok.com/@lens.by.n/video/7703480845025217812' },
+  { src:'photos/work-07.jpg', title:'To book your shoot',           post:'https://www.tiktok.com/@lens.by.n/video/7711261678352190740' },
+  { src:'photos/work-08.jpg', title:'Main character energy',        post:'https://www.tiktok.com/@lens.by.n/video/7711266972968684801' },
+  { src:'photos/work-09.jpg', title:'Life is too short for blurry memories', post:'https://www.tiktok.com/@lens.by.n/video/7704951990450736390' },
+  { src:'photos/work-10.jpg', title:'My first voice over',          post:'https://www.tiktok.com/@lens.by.n/video/7701501907042356500' }
+];
+const TT = 'https://www.tiktok.com/@lens.by.n/video/';
+const SEED_VIDEOS = [
+  { post:TT+'7721208643466693908', poster:'photos/work-05.jpg', title:'Na beg I dey beg una, abeg book me for your shoots' },
+  { post:TT+'7720186375210929428', poster:'photos/work-02.jpg', title:'Active for bookings my loves' },
+  { post:TT+'7711266972968684801', poster:'photos/work-08.jpg', title:'Main character energy' },
+  { post:TT+'7711261678352190740', poster:'photos/work-07.jpg', title:'To book your shoot — DM or WhatsApp' },
+  { post:TT+'7710895837848620308', poster:'photos/work-04.jpg', title:'My client are the prettiest fr' },
+  { post:TT+'7710893865900789012', poster:'photos/work-01.jpg', title:'Everybody say yellow' },
+  { post:TT+'7704951990450736390', poster:'photos/work-09.jpg', title:'Life is too short for blurry memories' },
+  { post:TT+'7703480845025217812', poster:'photos/work-06.jpg', title:"We're just a DM away" },
+  { post:TT+'7701501907042356500', poster:'photos/work-10.jpg', title:'My first voice over' },
+  { post:TT+'7698300508242513173', poster:'photos/work-03.jpg', title:'A little BTS at LENS BY' }
+];
+
+/* ---- data --------------------------------------------------------------- */
+let PHOTOS = [], VIDEOS = [], HERO = { before:'', after:'', src:'photos/work-02.jpg' };
+
+function supabaseReady() {
+  return CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase;
+}
+
+async function loadData() {
+  if (!supabaseReady()) return;                      // keep the seed content
+  try {
+    const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+    const bucket = CFG.bucket || 'work';
+    const pub = p => p ? sb.storage.from(bucket).getPublicUrl(p).data.publicUrl : '';
+
+    const { data: rows, error } = await sb
+      .from('media').select('*').eq('published', true)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+
+    const photos = [], videos = [];
+    (rows || []).forEach(r => {
+      if (r.kind === 'photo') photos.push({ src: pub(r.storage_path), title: r.title, caption: r.caption, post: r.post_url });
+      else videos.push({ src: pub(r.storage_path), poster: pub(r.poster_path), title: r.title, post: r.post_url });
+    });
+    if (photos.length) PHOTOS = photos;
+    if (videos.length) VIDEOS = videos;
+
+    const { data: set } = await sb.from('settings').select('*');
+    const h = (set || []).find(s => s.key === 'hero');
+    if (h && h.value) {
+      const v = h.value;
+      HERO = {
+        before: v.before ? pub(v.before) : '',
+        after:  v.after  ? pub(v.after)  : '',
+        src:    v.src    ? pub(v.src)    : (photos[0] ? photos[0].src : 'photos/work-02.jpg')
+      };
+    }
+  } catch (e) {
+    console.warn('Lens by N: could not reach Supabase, showing bundled work.', e);
+  }
+}
+
+/* ---- hero --------------------------------------------------------------- */
+function renderHero() {
+  const ba = $('#ba');
+  const after = HERO.after || HERO.src;
+  if (!after) return;
+  const before = HERO.before || after;
+  ba.prepend(
+    el('img', { src: after, alt: 'Photograph by Lens by N, after editing' }),
+    (() => { const r = el('div', { className: 'raw' });
+      const b = el('img', { src: before, alt: '', className: 'dull' });
+      b.setAttribute('aria-hidden', 'true'); r.append(b); return r; })()
+  );
+  $('#heronote').textContent = HERO.before ? 'Real pair' : 'Sample';
+}
+
+/* ---- work grid ---------------------------------------------------------- */
+let at = 0;
+function renderGrid() {
+  const g = $('#grid'); g.replaceChildren();
+  PHOTOS.forEach((p, i) => {
+    const b = el('button', { className: 'card', type: 'button' });
+    const shot = el('div', { className: 'shot' });
+    shot.append(el('span', { className: 'num', textContent: String(i + 1).padStart(2, '0') }));
+    shot.append(el('img', { src: p.src, alt: p.title, loading: 'lazy', decoding: 'async' }));
+    const lbl = el('div', { className: 'lbl' });
+    lbl.append(el('b', { textContent: p.title }));
+    lbl.append(el('i', { textContent: p.post ? 'TikTok ↗' : 'Studio' }));
+    b.append(shot, lbl);
+    b.onclick = () => open(i);
+    g.append(b);
+  });
+  $('#workcount').textContent = String(PHOTOS.length).padStart(2, '0') + ' frames';
+}
+
+/* ---- lightbox ----------------------------------------------------------- */
+const box = $('#box');
+function open(i) {
+  at = (i + PHOTOS.length) % PHOTOS.length;
+  const p = PHOTOS[at];
+  const img = el('img', { src: p.src, alt: p.title });
+  $('#lbstage').replaceChildren(img);
+  $('#lbtitle').textContent = p.title;
+  $('#lbmeta').textContent = String(at + 1).padStart(2, '0') + ' / ' + String(PHOTOS.length).padStart(2, '0');
+  const link = $('#lbpost');
+  link.hidden = !p.post; if (p.post) link.href = p.post;
+  if (!box.open) box.showModal();
+}
+$('#lbprev').onclick = () => open(at - 1);
+$('#lbnext').onclick = () => open(at + 1);
+$('#lbclose').onclick = () => box.close();
+box.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') open(at - 1);
+  if (e.key === 'ArrowRight') open(at + 1);
+});
+box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+/* ---- film strip --------------------------------------------------------- */
+function renderStrip() {
+  const s = $('#strip'); s.replaceChildren();
+  if (!VIDEOS.length) {
+    $('#filmhint').textContent = 'Videos will appear here once she uploads them.';
+    return;
+  }
+  VIDEOS.forEach(v => {
+    const card = el('div', { className: 'vcard' });
+    const btn = el('button', { className: 'vthumb', type: 'button' });
+    btn.setAttribute('aria-label', 'Play video: ' + (v.title || ''));
+    btn.append(el('img', { src: v.poster || '', alt: '', loading: 'lazy', decoding: 'async' }), el('span', { className: 'play' }));
+    btn.onclick = () => {
+      let f;
+      if (v.src && /\.(mp4|webm|mov)(\?|$)/i.test(v.src)) {
+        f = el('video', { src: v.src, controls: true, playsInline: true, preload: 'metadata' });
+        f.setAttribute('playsinline', '');
+      } else if (v.post) {
+        const id = (v.post.match(/video\/(\d+)/) || [])[1];
+        f = id
+          ? el('iframe', { title: v.title, src: 'https://www.tiktok.com/player/v1/' + id + '?embed_from=oembed&music_info=1&description=1&autoplay=1' })
+          : el('a', { href: v.post, textContent: 'Watch on TikTok', target: '_blank', rel: 'noopener' });
+        if (f.tagName === 'IFRAME') {
+          f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share');
+          f.setAttribute('allowfullscreen', '');
+          f.setAttribute('loading', 'lazy');
+        }
+      }
+      if (f) btn.replaceWith(f);
+    };
+    card.append(btn, el('span', { className: 'vtitle', textContent: v.title || '' }));
+    s.append(card);
+  });
+  $('#filmhint').textContent = 'Tap a frame to play · scroll for more';
+}
+
+/* ---- contact + socials -------------------------------------------------- */
+function renderContact() {
+  const list = $('#contactlist'); list.replaceChildren();
+  const add = (k, v, href) => {
+    const a = el('a', { href, target: '_blank', rel: 'noopener' });
+    a.append(el('span', { className: 'k', textContent: k }), el('span', { className: 'v', textContent: v }));
+    list.append(a);
+  };
+  add('WhatsApp', '+' + WA, 'https://wa.me/' + WA);
+  (CFG.socials || []).filter(s => s.url).forEach(s => add(s.label, s.handle, s.url));
+
+  const fs = $('#footsocials'); fs.replaceChildren();
+  (CFG.socials || []).filter(s => s.url).forEach((s, i, arr) => {
+    fs.append(el('a', { href: s.url, textContent: s.label, target: '_blank', rel: 'noopener' }));
+    if (i < arr.length - 1) fs.append(document.createTextNode(' · '));
+  });
+}
+
+/* ---- marquee ------------------------------------------------------------ */
+(function marquee() {
+  const words = ['Awka', 'Anambra', 'Portraiture', 'Weddings', 'Fashion', 'Editing', 'Lens by N'];
+  const line = words.map(w => '<span>' + w + ' ✦</span>').join('');
+  $('#mq').innerHTML = line + line;
+})();
+
+/* ---- scroll progress + reveal ------------------------------------------- */
+(function scrollFx() {
+  const bar = $('#prog');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    if (bar) bar.style.height = (p * 100) + '%';
+  }, { passive: true });
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(n => io.observe(n));
+})();
+
+/* ---- booking form ------------------------------------------------------- */
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const day = $('#day').value
+    ? '\nPreferred date: ' + new Date($('#day').value + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    : '';
+  const t = `Hello Nonyelum, my name is ${$('#who').value.trim()}.\nI need: ${$('#need').value}${day}\n\n${$('#msg').value.trim()}`;
+  $('#text').textContent = t;
+  $('#wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+  $('#out').hidden = false; $('#out').focus();
+});
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#text').textContent); $('#state').textContent = 'Copied'; }
+  catch { $('#state').textContent = 'Select the text to copy'; }
+};
+
+/* ---- boot --------------------------------------------------------------- */
+(async function boot() {
+  PHOTOS = SEED_PHOTOS.slice();
+  VIDEOS = SEED_VIDEOS.slice();
+  await loadData();
+  renderHero();
+  renderGrid();
+  renderStrip();
+  renderContact();
+})();
+}
+</script>
+</body>
+</html>

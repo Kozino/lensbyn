@@ -1,0 +1,37 @@
+# Netlify configuration for Lens by N
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+# Static site — nothing to compile, publish the repository root.
+# Stops Netlify trying to auto-detect a build command it does not need.
+[build]
+  publish = "."
+
+# Let /admin work as well as /admin.html
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+# Safe headers for every page.
+# Deliberately no Content-Security-Policy: the site loads from Google Fonts,
+# jsDelivr, Supabase and TikTok, and a mis-typed CSP would silently break
+# images, fonts or the video player with nothing but console errors to show.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Logo and icons never change — cache them hard
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Photographs change when she uploads, so cache briefly
+[[headers]]
+  for = "/photos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
