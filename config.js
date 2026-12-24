@@ -13,8 +13,8 @@
    that ship with it, and the admin page will tell you to fill them in.
    ============================================================================ */
 window.LENS = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://pucbmaatcvqrgzmtvswl.supabase.co',
+  supabaseAnonKey: 'sb_publishable_cOGGG7Dk37CF8sxWmF3Zyw_MK4vkxAf',
   bucket: 'work',
 
   /* Contact — used by the booking form and every "Book" button */
