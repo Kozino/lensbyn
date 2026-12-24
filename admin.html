@@ -49,7 +49,7 @@ textarea{resize:vertical;min-height:80px}
   min-height:46px;padding:0 22px;border:1px solid var(--wine);border-radius:999px;
   background:var(--wine);color:var(--cream);cursor:pointer;
   font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
-  transition:all .25s var(--ease);white-space:nowrap;
+  transition:all .25s var(--ease);white-space:nowrap;text-decoration:none;
 }
 .btn:hover{background:var(--ink);border-color:var(--ink)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -69,7 +69,7 @@ textarea{resize:vertical;min-height:80px}
   background:#fff;position:sticky;top:0;z-index:40;
 }
 .topbar .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:19px}
-.topbar .brand img{width:26px;height:auto;flex:none}
+.topbar .brand img{height:38px;width:auto;flex:none}
 .topbar .brand small{display:block;font:500 8px/1 var(--mono);letter-spacing:.24em;color:var(--muted);margin-top:4px}
 .topbar .right{display:flex;align-items:center;gap:10px}
 .who{font:500 10px/1 var(--mono);letter-spacing:.1em;color:var(--muted);display:none}
@@ -78,9 +78,9 @@ textarea{resize:vertical;min-height:80px}
 .body{display:grid;gap:0}
 @media(min-width:900px){.body{grid-template-columns:212px 1fr}}
 .side{border-right:1px solid var(--line);background:#fff;padding:18px 12px;display:flex;gap:4px;overflow-x:auto}
-@media(min-width:900px){.side{flex-direction:column;overflow:visible}}
+@media(min-width:900px){.side{flex-direction:column;overflow:visible}.side .tab{position:relative;top:0}.side{position:sticky;top:64px;height:calc(100vh - 64px)}}
 .tab{
-  display:flex;align-items:center;gap:10px;padding:11px 14px;border:0;background:none;
+  flex:none;display:flex;align-items:center;gap:10px;padding:11px 14px;border:0;background:none;
   cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted);white-space:nowrap;border-radius:2px;transition:all .2s var(--ease);
 }
@@ -147,6 +147,59 @@ textarea{resize:vertical;min-height:80px}
 .grid2{display:grid;gap:14px}
 @media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
 .empty{border:1px dashed var(--line);padding:44px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ---------- site text, services, contact ---------- */
+.fs{border:1px solid var(--line);background:#fff;padding:clamp(18px,3vw,28px);margin:0 0 18px}
+.fs h3{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 4px}
+.fs .why{font-size:13px;color:var(--muted);margin:0 0 18px}
+.fs .field:last-child{margin-bottom:0}
+.field small{font-size:12px;line-height:1.45;color:var(--muted)}
+.rows{display:grid;gap:14px}
+.rowhead{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.rowhead b{flex:1;font:400 18px/1.2 var(--display)}
+.svcimg{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.svcimg .ph{width:84px;height:84px;flex:none;background:var(--cream-2);overflow:hidden}
+.svcimg .ph img{width:100%;height:100%;object-fit:cover}
+.savebar{
+  position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+  margin-top:20px;padding:14px 0 max(14px,env(safe-area-inset-bottom));background:var(--cream);border-top:1px solid var(--line);
+}
+.savebar .state{font-size:13px;color:var(--muted)}
+
+/* ---------- messages ---------- */
+.pill{min-width:18px;padding:3px 6px;border-radius:99px;background:var(--gold);color:#fff;font:500 10px/1.2 var(--mono);letter-spacing:0;text-align:center}
+.mtools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.mtools input{flex:1 1 220px;width:auto;min-height:40px;padding:8px 12px;background:#fff}
+.seg{display:flex;border:1px solid var(--line);background:#fff}
+.seg button{border:0;background:none;padding:0 15px;min-height:40px;cursor:pointer;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--wine);color:var(--cream)}
+.msgs{display:grid;gap:12px}
+.msg{border:1px solid var(--line);background:#fff;padding:18px clamp(16px,2.4vw,24px)}
+.msg.new{border-left:3px solid var(--wine)}
+.msg .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.msg .top b{font:400 20px/1.2 var(--display);overflow-wrap:anywhere}
+.msg .when{font-size:13px;color:var(--muted)}
+.msg .facts{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px;font-size:14px;color:#4A3A40}
+.msg .facts a{color:var(--wine);text-underline-offset:3px;overflow-wrap:anywhere}
+.msg .txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 16px;font-size:16px}
+.msg .acts{display:flex;flex-wrap:wrap;gap:8px}
+.msg .acts .sp{flex:1}
+.linkadd{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.linkadd input{flex:1 1 260px;width:auto}
+
+@media(max-width:899px){
+  .side{position:sticky;top:60px;z-index:30;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .topbar{height:60px}
+}
+@media(max-width:560px){
+  .topbar .btn.sm{padding:0 11px;letter-spacing:.04em}
+  .lib{grid-template-columns:1fr 1fr;gap:10px}
+  .item .meta{padding:10px}.item .acts{padding:0 10px 10px}
+  .item input,.item textarea{font-size:16px}
+  .btn.sm{min-height:40px}
+  .savebar .btn{padding:0 16px;letter-spacing:.06em}
+}
 </style>
 </head>
 <body>
@@ -171,8 +224,7 @@ textarea{resize:vertical;min-height:80px}
 <div id="app" hidden>
   <div class="topbar">
     <div class="brand">
-      <img src="assets/mark.png" alt="" aria-hidden="true">
-      <span>Lens by N<small>Studio</small></span>
+      <img src="assets/logo-compact-dark.png" alt="Lens by N studio">
     </div>
     <div class="right">
       <span class="who" id="who"></span>
@@ -184,11 +236,16 @@ textarea{resize:vertical;min-height:80px}
   <div class="body">
     <nav class="side" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-panel="upload">Upload</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="messages">Messages <span class="pill" id="unread" hidden></span></button>
       <button class="tab" role="tab" aria-selected="false" data-panel="library">Library</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="hero">Hero pair</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="hero">Before &amp; after</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="text">Site text</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="services">Services</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="contact">Contact &amp; socials</button>
     </nav>
 
     <div class="main">
+      <div class="note" id="dbnote" hidden></div>
       <!-- UPLOAD -->
       <section class="panel on" id="p-upload">
         <h2>Add her work</h2>
@@ -199,6 +256,17 @@ textarea{resize:vertical;min-height:80px}
           <input type="file" id="file" multiple accept="image/*,video/*">
         </div>
         <div class="queue" id="queue"></div>
+        <div class="fs" style="margin-top:26px">
+          <h3>Add a TikTok video by link</h3>
+          <p class="why">Plays on the site straight from TikTok, so nothing has to be uploaded. Add a cover picture so it looks good before someone taps play.</p>
+          <form id="ttform">
+            <label class="field"><span>TikTok link</span><input id="ttlink" required inputmode="url" placeholder="https://www.tiktok.com/@lens.by.n/video/…"></label>
+            <label class="field"><span>Title</span><input id="tttitle" maxlength="140"></label>
+            <label class="field"><span>Cover picture (optional)</span><input id="ttcover" type="file" accept="image/*"></label>
+            <button class="btn" id="ttbtn">Add video</button>
+            <div class="err" id="tterr" role="alert"></div>
+          </form>
+        </div>
         <div class="note" style="margin-top:26px">
           <b>Tip:</b> short vertical clips (under 20 seconds, under 40 MB) load fastest on phones.
           Photographs are resized to 2000px on the long edge before upload, so a 6 MB phone photo
@@ -210,13 +278,17 @@ textarea{resize:vertical;min-height:80px}
       <section class="panel" id="p-library">
         <h2>Library</h2>
         <p class="lead">Everything on the site. Edit a title, hide something, or move it up and down.</p>
+        <div class="note" id="starter" hidden>
+          <p style="margin:0 0 12px" id="startertext"></p>
+          <button class="btn ghost sm" id="starterbtn" type="button">Add the starter work to the library</button>
+        </div>
         <div class="lib" id="lib"></div>
         <div class="empty" id="libempty" hidden>Nothing uploaded yet. Use the Upload tab to add her first photograph.</div>
       </section>
 
       <!-- HERO -->
       <section class="panel" id="p-hero">
-        <h2>Hero pair</h2>
+        <h2>Before &amp; after</h2>
         <p class="lead">The big picture at the top of the site, with a drag-to-compare slider. Upload the same photograph twice — the raw shot and the finished edit.</p>
         <div class="pair">
           <div class="pick">
@@ -236,11 +308,61 @@ textarea{resize:vertical;min-height:80px}
         </div>
         <div class="ok" id="heromsg"></div>
       </section>
+
+      <!-- MESSAGES -->
+      <section class="panel" id="p-messages">
+        <h2>Messages</h2>
+        <p class="lead">Everything sent through the contact form on the site.</p>
+        <div class="mtools">
+          <div class="seg" id="mseg">
+            <button type="button" data-f="inbox" aria-pressed="true">Inbox</button>
+            <button type="button" data-f="unread" aria-pressed="false">Unread</button>
+            <button type="button" data-f="archived" aria-pressed="false">Archived</button>
+          </div>
+          <input id="msearch" type="search" placeholder="Search name, phone or words" aria-label="Search messages">
+          <button class="btn ghost sm" id="mrefresh" type="button" style="min-height:40px">Refresh</button>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="empty" id="msgempty" hidden></div>
+      </section>
+
+      <!-- SITE TEXT -->
+      <section class="panel" id="p-text">
+        <h2>Site text</h2>
+        <p class="lead">The words on the front page. Clear a box and that line disappears from the site.</p>
+        <div id="f-text"></div>
+        <div class="savebar" data-save="text"></div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="panel" id="p-services">
+        <h2>Services</h2>
+        <p class="lead">What you offer. The contact form uses the same list under “What do you need?”</p>
+        <div id="f-services"></div>
+        <div class="rows" id="svcrows"></div>
+        <button class="btn ghost sm" type="button" id="svcadd" style="margin-top:14px">Add a service</button>
+        <div class="savebar" data-save="services"></div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="panel" id="p-contact">
+        <h2>Contact &amp; socials</h2>
+        <p class="lead">Used by the contact section, the footer, the phone menu and every WhatsApp button.</p>
+        <div id="f-contact"></div>
+        <div class="fs">
+          <h3>Social links</h3>
+          <p class="why">Shown in this order. Leave the link empty to hide one.</p>
+          <div class="rows" id="socrows"></div>
+          <button class="btn ghost sm" type="button" id="socadd" style="margin-top:14px">Add a social link</button>
+        </div>
+        <div class="savebar" data-save="contact"></div>
+      </section>
     </div>
   </div>
 </div>
 
 <script src="config.js"></script>
+<script src="content.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
@@ -248,6 +370,7 @@ const CFG = window.LENS || {};
 const $ = s => document.querySelector(s);
 const el = (t, p = {}) => Object.assign(document.createElement(t), p);
 const BUCKET = CFG.bucket || 'work';
+const LC = window.LENS_CONTENT;
 const MAX = 40 * 1024 * 1024;
 
 let sb = null;
@@ -285,19 +408,21 @@ $('#signout').onclick = async () => { await sb.auth.signOut(); location.reload()
 
 /* ------------------------------------------------------------------ tabs */
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  t.scrollIntoView({ block: 'nearest', inline: 'center' });
   document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.panel));
   if (t.dataset.panel === 'library') loadLibrary();
   if (t.dataset.panel === 'hero') loadHero();
+  if (t.dataset.panel === 'messages') loadMessages();
 });
 
 /* ------------------------------------------------------------------ utils */
-const pub = p => p ? sb.storage.from(BUCKET).getPublicUrl(p).data.publicUrl : '';
+const pub = p => !p ? '' : p.startsWith('site:') ? p.slice(5) : sb.storage.from(BUCKET).getPublicUrl(p).data.publicUrl;
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
 
 function toast(msg, kind) {
   const n = el('div', { textContent: msg });
-  n.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99;' +
+  n.style.cssText = 'position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:99;max-width:calc(100vw - 32px);line-height:1.4;' +
     'background:' + (kind === 'bad' ? 'var(--bad)' : 'var(--ink)') + ';color:#fff;padding:13px 22px;' +
     'font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border-radius:2px';
   document.body.append(n);
@@ -357,6 +482,13 @@ fileInput.onchange = () => { handleFiles([...fileInput.files]); fileInput.value 
 ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', e => handleFiles([...e.dataTransfer.files]));
 
+/* New work goes to the top. The column is a 32-bit integer, so no timestamps. */
+async function topOrder() {
+  const { data, error } = await sb.from('media').select('sort_order').order('sort_order', { ascending: true }).limit(1);
+  if (error) throw error;
+  return data.length ? data[0].sort_order - 1 : 0;
+}
+
 async function handleFiles(files) {
   const q = $('#queue');
   for (const f of files) {
@@ -402,7 +534,7 @@ async function handleFiles(files) {
         title: f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim(),
         storage_path: path,
         poster_path: poster,
-        sort_order: Date.now()
+        sort_order: await topOrder()
       }).select().single();
       if (ins.error) throw ins.error;
 
@@ -424,6 +556,7 @@ async function loadLibrary() {
     .order('sort_order', { ascending: true }).order('created_at', { ascending: false });
   if (error) { toast('Could not load library: ' + error.message, 'bad'); return; }
   ITEMS = data || [];
+  starterNote();
   lib.replaceChildren();
   $('#libempty').hidden = ITEMS.length > 0;
 
@@ -453,7 +586,7 @@ async function loadLibrary() {
     dn.onclick = () => move(i, 1);
     const tog = el('label', { className: 'tog' });
     const cb = el('input', { type: 'checkbox' }); cb.checked = m.published;
-    cb.onchange = () => patch(m.id, { published: cb.checked });
+    cb.onchange = async () => { await patch(m.id, { published: cb.checked }); loadLibrary(); };
     tog.append(cb, document.createTextNode('Live'));
     const del = el('button', { className: 'btn sm danger', textContent: 'Delete' });
     del.onclick = () => remove(m);
@@ -484,8 +617,8 @@ async function move(i, dir) {
 
 async function remove(m) {
   if (!confirm('Delete this ' + m.kind + '? It will disappear from the site.')) return;
-  await sb.storage.from(BUCKET).remove([m.storage_path]);
-  if (m.poster_path) await sb.storage.from(BUCKET).remove([m.poster_path]);
+  const files = [m.storage_path, m.poster_path].filter(p => p && !p.startsWith('site:'));
+  if (files.length) await sb.storage.from(BUCKET).remove(files);
   const { error } = await sb.from('media').delete().eq('id', m.id);
   if (error) toast('Could not delete: ' + error.message, 'bad');
   else { toast('Deleted'); loadLibrary(); }
@@ -527,6 +660,347 @@ $('#pickAfter').onclick = () => $('#heroAfter').click();
 $('#heroBefore').onchange = e => e.target.files[0] && saveHero('before', e.target.files[0]);
 $('#heroAfter').onchange = e => e.target.files[0] && saveHero('after', e.target.files[0]);
 
+/* ------------------------------------------------------- database check */
+async function checkAccess(user) {
+  const n = $('#dbnote');
+  const { data, error } = await sb.rpc('is_admin');
+  n.hidden = !error && data === true;
+  if (n.hidden) return;
+  n.replaceChildren();
+  if (error) {
+    const missing = error.code === 'PGRST202' || error.code === '42883';
+    n.append(el('b', { textContent: missing ? 'One step left. ' : 'Could not check this login. ' }),
+      missing ? 'The database needs its update before messages work. In Supabase, open SQL Editor, paste everything from supabase/schema.sql and press Run. Then reload this page.'
+              : error.message);
+  } else {
+    n.append(el('b', { textContent: 'This login cannot change the site. ' }),
+      'In the Supabase SQL Editor, run: ',
+      el('code', { textContent: "insert into public.admins (user_id) select id from auth.users where email = '" + user.email.replace(/'/g, "''") + "' on conflict do nothing;" }));
+  }
+}
+
+/* ------------------------------------------------------- TikTok by link */
+$('#ttform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#tterr'), btn = $('#ttbtn'), link = LC.safeUrl($('#ttlink').value);
+  err.textContent = '';
+  if (!LC.tiktokId(link)) {
+    err.textContent = 'That link has no video number in it. Short links (vm.tiktok.com) do not work here: open the video in a browser and copy the address, which ends in /video/ and a long number.';
+    return;
+  }
+  btn.disabled = true;
+  try {
+    let poster = null;
+    const f = $('#ttcover').files[0];
+    if (f) poster = await putImage(f, 'posters', 1100);
+    const { error } = await sb.from('media').insert({
+      kind: 'video', title: $('#tttitle').value.trim(), storage_path: '', poster_path: poster,
+      post_url: link, sort_order: await topOrder()
+    });
+    if (error) throw error;
+    e.target.reset(); toast('Video added'); loadLibrary();
+  } catch (ex) { err.textContent = 'Could not add it: ' + (ex.message || 'unknown'); }
+  btn.disabled = false;
+});
+
+async function putImage(file, folder, maxW) {
+  const blob = await compressImage(file, maxW, .86);
+  const path = folder + '/' + uid() + '.jpg';
+  const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/jpeg' });
+  if (error) throw error;
+  return path;
+}
+
+/* ------------------------------------------------------- starter work */
+function starterNote() {
+  const has = k => ITEMS.some(m => m.kind === k);
+  const imported = ITEMS.some(m => (m.poster_path || m.storage_path || '').startsWith('site:'));
+  $('#starter').hidden = imported || (has('photo') && has('video'));
+  const part = !has('photo') && !has('video') ? 'the ten starter photographs and TikToks'
+    : has('photo') ? 'the ten starter TikToks in the video section' : 'the ten starter photographs in the gallery';
+  $('#startertext').textContent = 'The site is still showing ' + part +
+    ', because nothing of that kind is in the library yet. The first one you add replaces them. To keep them, and be able to rename, hide or delete each one, add them here.';
+}
+$('#starterbtn').onclick = async e => {
+  e.target.disabled = true;
+  try {
+    const base = ITEMS.reduce((m, x) => Math.max(m, x.sort_order), 0);
+    const rows = [];
+    LC.STARTER.forEach((x, i) => {
+      if (!ITEMS.some(m => m.kind === 'photo')) rows.push({ kind: 'photo', title: x.title, storage_path: x.image, poster_path: null, post_url: x.post, sort_order: base + 1 + i });
+      if (!ITEMS.some(m => m.kind === 'video')) rows.push({ kind: 'video', title: x.title, storage_path: '', poster_path: x.image, post_url: x.post, sort_order: base + 101 + i });
+    });
+    const { error } = await sb.from('media').insert(rows);
+    if (error) throw error;
+    toast('Starter work added');
+  } catch (ex) { toast('Could not add: ' + ex.message, 'bad'); }
+  e.target.disabled = false;
+  loadLibrary();
+};
+
+/* ------------------------------------------------------- editable site */
+let SITE = LC.merge(null);
+const dirty = new Set();
+const SECTIONS = { text: ['hero', 'marquee', 'work', 'film', 'about', 'booking', 'footer'], services: ['services'], contact: ['contact', 'socials'] };
+
+const TEXT_FORM = [
+  ['Top of the page', '', [
+    ['hero.eyebrow', 'Small line above the headline'],
+    ['hero.title', 'Headline', { area: 1, hint: 'Each new line here is a new line on the site. The last one is in wine red.' }],
+    ['hero.lede', 'Introduction', { area: 1 }],
+    ['hero.stats.0.k', 'Fact 1, label', { pair: 1 }], ['hero.stats.0.v', 'Fact 1, value', { pair: 1 }],
+    ['hero.stats.1.k', 'Fact 2, label', { pair: 1 }], ['hero.stats.1.v', 'Fact 2, value', { pair: 1 }],
+    ['hero.stats.2.k', 'Fact 3, label', { pair: 1 }], ['hero.stats.2.v', 'Fact 3, value', { pair: 1 }],
+    ['marquee.words', 'Moving strip of words', { list: 1, hint: 'One per line.' }]
+  ]],
+  ['Gallery', '', [['work.eyebrow', 'Small line'], ['work.title', 'Heading']]],
+  ['Videography', '', [['film.eyebrow', 'Small line'], ['film.title', 'Heading'], ['film.text', 'Introduction', { area: 1 }]]],
+  ['About you', 'This section only appears on the site once you write something in the story box.', [
+    ['about.title', 'Heading'], ['about.text', 'Your story', { area: 1 }], ['about.image', 'Your picture', { image: 1 }]
+  ]],
+  ['Contact section', '', [['booking.eyebrow', 'Small line'], ['booking.title', 'Heading', { area: 1 }], ['booking.text', 'Introduction', { area: 1 }]]],
+  ['Footer', '', [['footer.line', 'Line under the logo']]]
+];
+const CONTACT_FORM = [['How people reach you', '', [
+  ['contact.whatsapp', 'WhatsApp number', { type: 'tel', hint: '0912… or +234912… both work. Use + and the country code for a number outside Nigeria.' }],
+  ['contact.phone', 'Phone number for calls (optional)', { type: 'tel' }],
+  ['contact.email', 'Email (optional)', { type: 'email' }],
+  ['contact.location', 'Location']
+]]];
+const SERVICES_FORM = [['Section heading', '', [['services.eyebrow', 'Small line'], ['services.title', 'Heading', { area: 1 }]]]];
+
+const read = path => path.split('.').reduce((o, k) => o == null ? o : o[k], SITE);
+function write(path, v) {
+  const ks = path.split('.'), last = ks.pop();
+  let o = SITE; ks.forEach((k, i) => { if (o[k] == null) o[k] = /^\d+$/.test(ks[i + 1] || last) ? [] : {}; o = o[k]; });
+  o[last] = v;
+}
+function touch(panel) {
+  dirty.add(panel);
+  document.querySelector('[data-save="' + panel + '"] .state').textContent = 'Not saved yet';
+}
+function field(path, label, o, panel) {
+  if (o.image) return imagePick(path, label, panel);
+  const w = el('label', { className: 'field' });
+  const i = el(o.area || o.list ? 'textarea' : 'input');
+  if (o.type) i.type = o.type;
+  i.dataset.path = path;
+  const v = read(path);
+  i.value = o.list ? (v || []).join('\n') : (v == null ? '' : v);
+  if (o.list) i.rows = 7;
+  i.oninput = () => { write(path, o.list ? i.value.split('\n').map(x => x.trim()).filter(Boolean) : i.value); touch(panel); };
+  w.append(el('span', { textContent: label }), i);
+  if (o.hint) w.append(el('small', { textContent: o.hint }));
+  return w;
+}
+function imagePick(path, label, panel) {
+  const box = el('div', { className: 'svcimg' }), ph = el('div', { className: 'ph' });
+  const inp = el('input', { type: 'file', accept: 'image/*', hidden: true });
+  const btn = el('button', { type: 'button', className: 'btn ghost sm', textContent: 'Choose picture' });
+  const del = el('button', { type: 'button', className: 'btn danger sm', textContent: 'Remove' });
+  const paintIt = () => { const p = read(path); ph.replaceChildren(...(p ? [el('img', { src: pub(p), alt: label })] : [])); del.hidden = !p; };
+  btn.onclick = () => inp.click();
+  del.onclick = () => { write(path, ''); touch(panel); paintIt(); };
+  inp.onchange = async () => {
+    if (!inp.files[0]) return;
+    btn.disabled = true; btn.textContent = 'Uploading';
+    try { write(path, await putImage(inp.files[0], 'site', 1600)); touch(panel); paintIt(); }
+    catch (ex) { toast('Upload failed: ' + (ex.message || 'unknown'), 'bad'); }
+    btn.disabled = false; btn.textContent = 'Choose picture'; inp.value = '';
+  };
+  paintIt();
+  const acts = el('div'); acts.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
+  acts.append(btn, del, inp); box.append(ph, acts);
+  return box;
+}
+function drawForm(sel, form, panel) {
+  $(sel).replaceChildren(...form.map(([title, why, fields]) => {
+    const f = el('div', { className: 'fs' });
+    f.append(el('h3', { textContent: title }));
+    if (why) f.append(el('p', { className: 'why', textContent: why })); else f.firstChild.style.marginBottom = '16px';
+    let pair = null;
+    fields.forEach(([p, l, o = {}]) => {
+      const n = field(p, l, o, panel);
+      if (!o.pair) { pair = null; f.append(n); return; }
+      if (!pair) { pair = el('div', { className: 'grid2' }); pair.style.columnGap = '14px'; pair.style.rowGap = '0'; f.append(pair); }
+      pair.append(n);
+    });
+    return f;
+  }));
+}
+function rowHead(name, arr, i, panel, redraw) {
+  const h = el('div', { className: 'rowhead' });
+  const b = (t, label, off, fn, cls = 'ghost') => {
+    const x = el('button', { type: 'button', className: 'btn sm ' + cls, textContent: t, disabled: off });
+    x.setAttribute('aria-label', label); x.onclick = () => { fn(); touch(panel); redraw(); }; return x;
+  };
+  h.append(el('b', { textContent: name || 'New' }),
+    b('↑', 'Move up', i === 0, () => arr.splice(i - 1, 0, arr.splice(i, 1)[0])),
+    b('↓', 'Move down', i === arr.length - 1, () => arr.splice(i + 1, 0, arr.splice(i, 1)[0])),
+    b('Remove', 'Remove ' + (name || 'this'), false, () => arr.splice(i, 1), 'danger'));
+  return h;
+}
+function drawServices() {
+  const a = SITE.services.items;
+  $('#svcrows').replaceChildren(...a.map((x, i) => {
+    const f = el('div', { className: 'fs' }); f.style.margin = 0;
+    const p = 'services.items.' + i + '.';
+    f.append(rowHead(x.title, a, i, 'services', drawServices), field(p + 'image', 'Picture', { image: 1 }, 'services'),
+      field(p + 'title', 'Name', {}, 'services'), field(p + 'text', 'Description', { area: 1 }, 'services'),
+      field(p + 'points', 'What is included', { list: 1, hint: 'One per line.' }, 'services'));
+    f.querySelectorAll('textarea').forEach(t => t.rows = 3);
+    return f;
+  }));
+}
+function drawSocials() {
+  const a = SITE.socials;
+  $('#socrows').replaceChildren(...a.map((x, i) => {
+    const f = el('div'); f.style.cssText = 'border-top:1px solid var(--line);padding-top:16px';
+    const g = el('div', { className: 'grid2' }), p = 'socials.' + i + '.';
+    g.style.rowGap = '0';
+    g.append(field(p + 'label', 'Name, e.g. Instagram', {}, 'contact'), field(p + 'handle', 'Username, e.g. @lens.by.n', {}, 'contact'));
+    f.append(rowHead(x.label, a, i, 'contact', drawSocials), g, field(p + 'url', 'Link', { hint: 'The full web address of the profile.' }, 'contact'));
+    return f;
+  }));
+}
+$('#svcadd').onclick = () => { SITE.services.items.push({ title: '', text: '', points: [], image: '' }); touch('services'); drawServices(); };
+$('#socadd').onclick = () => { SITE.socials.push({ label: '', handle: '', url: '' }); touch('contact'); drawSocials(); };
+
+function drawPanel(panel) {
+  if (panel === 'text') drawForm('#f-text', TEXT_FORM, 'text');
+  if (panel === 'services') { drawForm('#f-services', SERVICES_FORM, 'services'); drawServices(); }
+  if (panel === 'contact') { drawForm('#f-contact', CONTACT_FORM, 'contact'); drawSocials(); }
+}
+let siteLoaded = false;
+async function loadSite() {
+  const { data, error } = await sb.from('settings').select('value').eq('key', 'site').maybeSingle();
+  if (error) { toast('Could not load the site text: ' + error.message, 'bad'); return; }
+  siteLoaded = true;
+  SITE = LC.merge(data && data.value);
+  Object.keys(SECTIONS).forEach(p => { drawPanel(p); dirty.delete(p); });
+}
+function checkPanel(panel) {
+  if (panel === 'contact') {
+    const c = SITE.contact;
+    if (c.whatsapp && LC.phoneDigits(c.whatsapp).length < 10) return 'That WhatsApp number looks too short.';
+    if (c.email && !/^\S+@\S+\.\S+$/.test(c.email.trim())) return 'That email address does not look right.';
+    c.whatsapp = LC.phoneDigits(c.whatsapp); if (c.whatsapp) c.whatsapp = '+' + c.whatsapp;
+    c.phone = (c.phone || '').trim(); c.email = (c.email || '').trim();
+    for (const x of SITE.socials) {
+      if (x.url && !LC.safeUrl(x.url)) return 'The link for ' + (x.label || 'one social') + ' is not a web address.';
+      if (x.url && !x.label.trim()) return 'One of the social links has no name.';
+      x.url = LC.safeUrl(x.url);
+    }
+  }
+  if (panel === 'services' && SITE.services.items.some(x => !x.title.trim())) return 'One of the services has no name.';
+  return '';
+}
+async function savePanel(panel, btn, state) {
+  if (!siteLoaded) { state.textContent = 'The current text has not loaded. Reload the page first.'; return; }
+  const bad = checkPanel(panel);
+  if (bad) { state.textContent = bad; state.style.color = 'var(--bad)'; return; }
+  btn.disabled = true; state.style.color = ''; state.textContent = 'Saving…';
+  try {
+    // start from what is stored now, so two open tabs do not undo each other
+    const cur = await sb.from('settings').select('value').eq('key', 'site').maybeSingle();
+    if (cur.error) throw cur.error;
+    const v = Object.assign({}, cur.data && cur.data.value);
+    SECTIONS[panel].forEach(k => { v[k] = SITE[k]; });
+    const { error } = await sb.from('settings').upsert({ key: 'site', value: v });
+    if (error) throw error;
+    dirty.delete(panel); drawPanel(panel);
+    state.textContent = 'Saved. The site is updated.';
+  } catch (ex) { state.textContent = 'Could not save: ' + (ex.message || 'unknown'); state.style.color = 'var(--bad)'; }
+  btn.disabled = false;
+}
+document.querySelectorAll('[data-save]').forEach(bar => {
+  const panel = bar.dataset.save;
+  const save = el('button', { type: 'button', className: 'btn', textContent: 'Save changes' });
+  const reset = el('button', { type: 'button', className: 'btn ghost', textContent: 'Original wording' });
+  const state = el('span', { className: 'state' }); state.setAttribute('role', 'status');
+  save.onclick = () => savePanel(panel, save, state);
+  reset.onclick = () => {
+    if (!confirm('Fill this page with the original wording? Nothing changes on the site until you press Save changes.')) return;
+    const d = LC.merge(null); SECTIONS[panel].forEach(k => { SITE[k] = d[k]; });
+    drawPanel(panel); touch(panel);
+  };
+  bar.append(save, reset, state);
+});
+addEventListener('beforeunload', e => { if (dirty.size) e.preventDefault(); });
+
+/* ------------------------------------------------------- messages */
+let MSGS = [], mfilter = 'inbox';
+async function countUnread() {
+  const { count, error } = await sb.from('messages').select('id', { count: 'exact', head: true }).eq('is_read', false).eq('archived', false);
+  if (error) return;
+  $('#unread').textContent = count; $('#unread').hidden = !count;
+  document.title = (count ? '(' + count + ') ' : '') + 'Lens by N — Studio';
+}
+async function loadMessages() {
+  const { data, error } = await sb.from('messages').select('*').order('created_at', { ascending: false }).limit(500);
+  if (error) {
+    MSGS = []; $('#msgs').replaceChildren();
+    $('#msgempty').hidden = false; $('#msgempty').textContent = 'Messages could not be loaded: ' + error.message;
+    return;
+  }
+  MSGS = data; drawMessages(); countUnread();
+}
+function drawMessages() {
+  const q = $('#msearch').value.trim().toLowerCase();
+  const list = MSGS.filter(m => (mfilter === 'archived' ? m.archived : !m.archived) && (mfilter !== 'unread' || !m.is_read) &&
+    (!q || [m.name, m.phone, m.email, m.need, m.body].join(' ').toLowerCase().includes(q)));
+  $('#msgempty').hidden = list.length > 0;
+  $('#msgempty').textContent = q ? 'No message matches that search.' : mfilter === 'inbox' ? 'No messages yet. They land here when someone fills in the contact form.' : mfilter === 'unread' ? 'Nothing unread.' : 'Nothing archived.';
+  $('#msgs').replaceChildren(...list.map(m => {
+    const c = el('article', { className: 'msg' + (m.is_read ? '' : ' new') });
+    const top = el('div', { className: 'top' });
+    top.append(el('b', { textContent: m.name }), el('span', { className: 'when', textContent: new Date(m.created_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) }));
+    const facts = el('div', { className: 'facts' });
+    if (m.need) facts.append(el('span', { textContent: 'Wants: ' + m.need }));
+    if (m.preferred_date) facts.append(el('span', { textContent: 'Date: ' + new Date(m.preferred_date + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) }));
+    const num = LC.phoneDigits(m.phone);
+    if (m.phone) facts.append(el('a', { href: 'tel:+' + num, textContent: m.phone }));
+    if (m.email) facts.append(el('a', { href: 'mailto:' + encodeURIComponent(m.email).replace('%40', '@'), textContent: m.email }));
+    const acts = el('div', { className: 'acts' });
+    const b = (t, fn, cls = 'ghost') => { const x = el('button', { type: 'button', className: 'btn sm ' + cls, textContent: t }); x.onclick = fn; return x; };
+    if (num.length >= 10) {
+      const hi = 'Hello ' + m.name.split(' ')[0] + ', this is Nonyelum from Lens by N. Thank you for your message' + (m.need ? ' about ' + m.need.toLowerCase() : '') + '.';
+      const a = el('a', { className: 'btn sm', href: 'https://wa.me/' + num + '?text=' + encodeURIComponent(hi), target: '_blank', rel: 'noopener', textContent: 'Reply on WhatsApp' });
+      a.style.textDecoration = 'none';
+      a.addEventListener('click', () => { if (!m.is_read) setMsg(m, { is_read: true }); });
+      acts.append(a);
+    }
+    acts.append(b(m.is_read ? 'Mark unread' : 'Mark read', () => setMsg(m, { is_read: !m.is_read })),
+      b(m.archived ? 'Move to inbox' : 'Archive', () => setMsg(m, { archived: !m.archived, is_read: true })),
+      el('span', { className: 'sp' }), b('Delete', () => dropMsg(m), 'danger'));
+    c.append(top, facts, el('p', { className: 'txt', textContent: m.body }), acts);
+    return c;
+  }));
+}
+async function setMsg(m, f) {
+  const { error } = await sb.from('messages').update(f).eq('id', m.id);
+  if (error) { toast('Could not save: ' + error.message, 'bad'); return; }
+  Object.assign(m, f); drawMessages(); countUnread();
+}
+async function dropMsg(m) {
+  if (!confirm('Delete the message from ' + m.name + '? This cannot be undone.')) return;
+  const { error } = await sb.from('messages').delete().eq('id', m.id);
+  if (error) { toast('Could not delete: ' + error.message, 'bad'); return; }
+  MSGS = MSGS.filter(x => x !== m); drawMessages(); countUnread();
+}
+$('#mseg').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mfilter = b.dataset.f;
+  $('#mseg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  drawMessages();
+};
+$('#msearch').oninput = drawMessages;
+$('#mrefresh').onclick = loadMessages;
+setInterval(() => {
+  if ($('#app').hidden || document.hidden) return;
+  if ($('#p-messages').classList.contains('on')) loadMessages(); else countUnread();
+}, 60000);
+
 /* ------------------------------------------------------------------ boot */
 async function boot() {
   const { data: { user } } = await sb.auth.getUser();
@@ -534,7 +1008,8 @@ async function boot() {
   $('#login').hidden = true;
   $('#app').hidden = false;
   $('#who').textContent = user.email;
-  loadLibrary();
+  await checkAccess(user);
+  loadLibrary(); loadSite(); countUnread();
 }
 
 (async function init() {
