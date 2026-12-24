@@ -138,7 +138,8 @@ p{margin:0;max-width:60ch}
 .btn:hover .arw{transform:translateX(3px)}
 
 /* hero ------------------------------------------------------------------- */
-.hero{padding-block:clamp(40px,6vw,84px) clamp(48px,7vw,96px)}
+/* this section only: soft blush, with its small labels a shade darker to stay readable */
+.hero{--muted:#74545D;background:#F3DDD8;padding-block:clamp(40px,6vw,84px) clamp(48px,7vw,96px)}
 .hero-grid{display:grid;gap:clamp(32px,5vw,72px);align-items:center}
 @media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr}}
 .hero h1 em{font-style:normal;color:var(--wine-2)}
