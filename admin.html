@@ -85,7 +85,7 @@ textarea{resize:vertical;min-height:80px}
   color:var(--muted);white-space:nowrap;border-radius:2px;transition:all .2s var(--ease);
 }
 .tab:hover{color:var(--ink);background:var(--cream-2)}
-.tab[aria-selected=true]{color:var(--cream);background:var(--wine)}
+.tab[aria-current=page]{color:var(--cream);background:var(--wine)}
 .main{padding:clamp(20px,3.5vw,40px);max-width:1180px}
 
 .panel{display:none}
@@ -187,15 +187,55 @@ textarea{resize:vertical;min-height:80px}
 .linkadd{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .linkadd input{flex:1 1 260px;width:auto}
 
+/* ---------- sidebar on phones and tablets ---------- */
+.menubtn{display:none;position:relative;flex:none;width:46px;height:46px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;place-items:center}
+.menubtn svg{display:block}
+.menubtn .pill{position:absolute;top:-5px;right:-5px}
+.sidehead,.sidefoot,.shade{display:none}
 @media(max-width:899px){
-  .side{position:sticky;top:60px;z-index:30;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
-  .side::-webkit-scrollbar{display:none}
-  .topbar{height:60px}
+  .topbar{height:66px;justify-content:flex-start;gap:14px}
+  .topbar .right{display:none}
+  .menubtn{display:grid}
+  .side{
+    position:fixed;inset:0 auto 0 0;z-index:60;width:min(320px,86vw);height:100dvh;
+    flex-direction:column;gap:2px;padding:0 12px max(16px,env(safe-area-inset-bottom));
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-right:0;
+    transform:translateX(-102%);visibility:hidden;
+    transition:transform .3s var(--ease),visibility 0s .3s;
+  }
+  .side.open{transform:none;visibility:visible;transition:transform .3s var(--ease);box-shadow:0 0 60px rgba(27,12,18,.35)}
+  .side .tab{min-height:50px;padding:0 16px;font-size:13px;letter-spacing:.08em;width:100%}
+  .side .tab .pill{margin-left:auto}
+  .sidehead{display:flex;align-items:center;justify-content:space-between;flex:none;height:66px;margin:0 0 10px;padding-left:4px}
+  .sidehead img{height:38px;width:auto}
+  .sidefoot{display:grid;gap:10px;margin-top:auto;padding:20px 4px 0}
+  .sidefoot .mail{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+  .shade{display:block;position:fixed;inset:0;z-index:55;background:rgba(27,12,18,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+  .shade.open{opacity:1;visibility:visible;transition:opacity .3s}
+  html.menu-open{overflow:hidden}
 }
+@media(max-width:899px) and (prefers-reduced-motion:reduce){.side,.shade,.side.open,.shade.open{transition:none}}
+
 @media(max-width:560px){
-  .topbar .btn.sm{padding:0 11px;letter-spacing:.04em}
-  .lib{grid-template-columns:1fr 1fr;gap:10px}
-  .item .meta{padding:10px}.item .acts{padding:0 10px 10px}
+  .main{padding:22px 16px 28px}
+  .panel h2{font-size:28px}
+  .lib{grid-template-columns:1fr;gap:14px}
+  .item{display:grid;grid-template-columns:112px 1fr}
+  .item .th{aspect-ratio:auto;min-height:100%}
+  .item .th img{position:absolute;inset:0}
+  .item .meta{padding:12px;border-top:0;align-content:start}
+  .item .acts{grid-column:1/-1;align-items:center;padding:12px;border-top:1px solid var(--line-2)}
+  .item .acts .btn{min-width:46px;min-height:44px}
+  .tog{min-height:44px;padding:0 8px;font-size:11px}.tog input{width:22px;height:22px}
+  .mtools .seg{width:100%}.mtools .seg button{flex:1;min-height:46px;padding:0 6px}
+  .mtools input{min-height:46px;flex-basis:150px}.mtools .btn{min-height:46px!important}
+  .msg .acts .btn{flex:1 1 40%;min-height:46px}.msg .acts .sp{display:none}
+  .msg .facts{display:grid}.msg .facts a{padding:4px 0}
+  .pair{grid-template-columns:1fr 1fr;gap:12px}.pick{padding:12px}.pick .btn{width:100%}
+  .rowhead{flex-wrap:wrap}.rowhead b{flex:1 1 100%;margin-bottom:4px}.rowhead .btn{min-height:44px;min-width:46px}
+  .linkadd .btn,#ttbtn{width:100%}
+  .savebar{flex-wrap:wrap;margin-inline:-16px;padding-inline:16px;gap:8px}
+  .savebar .btn{flex:1}.savebar .state{flex:1 1 100%;order:-1}.savebar .state:empty{display:none}
   .item input,.item textarea{font-size:16px}
   .btn.sm{min-height:40px}
   .savebar .btn{padding:0 16px;letter-spacing:.06em}
@@ -223,6 +263,10 @@ textarea{resize:vertical;min-height:80px}
 <!-- ============================= APP ============================= -->
 <div id="app" hidden>
   <div class="topbar">
+    <button class="menubtn" id="menubtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 1.5h18M1 7h18M1 12.5h12"/></svg>
+      <span class="pill" id="unread2" hidden></span>
+    </button>
     <div class="brand">
       <img src="assets/logo-compact-dark.png" alt="Lens by N studio">
     </div>
@@ -234,14 +278,26 @@ textarea{resize:vertical;min-height:80px}
   </div>
 
   <div class="body">
-    <nav class="side" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" data-panel="upload">Upload</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="messages">Messages <span class="pill" id="unread" hidden></span></button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="library">Library</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="hero">Before &amp; after</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="text">Site text</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="services">Services</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="contact">Contact &amp; socials</button>
+    <div class="shade" id="shade"></div>
+    <nav class="side" id="side" aria-label="Studio">
+      <div class="sidehead">
+        <img src="assets/logo-compact-dark.png" alt="Lens by N studio">
+        <button class="menubtn" id="menuclose" type="button" aria-label="Close menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg>
+        </button>
+      </div>
+      <button class="tab" type="button" aria-current="page" data-panel="upload">Upload</button>
+      <button class="tab" type="button" data-panel="messages">Messages <span class="pill" id="unread" hidden></span></button>
+      <button class="tab" type="button" data-panel="library">Library</button>
+      <button class="tab" type="button" data-panel="hero">Before &amp; after</button>
+      <button class="tab" type="button" data-panel="text">Site text</button>
+      <button class="tab" type="button" data-panel="services">Services</button>
+      <button class="tab" type="button" data-panel="contact">Contact &amp; socials</button>
+      <div class="sidefoot">
+        <span class="mail" id="who2"></span>
+        <a class="btn ghost" href="index.html" target="_blank" rel="noopener">View site ↗</a>
+        <button class="btn ghost" id="signout2" type="button">Sign out</button>
+      </div>
     </nav>
 
     <div class="main">
@@ -406,10 +462,38 @@ $('#loginform').addEventListener('submit', async e => {
 });
 $('#signout').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
+/* ------------------------------------------------------------------ menu */
+const side = $('#side'), small = matchMedia('(max-width:899px)');
+function setMenu(open) {
+  const was = side.classList.contains('open');
+  side.classList.toggle('open', open); $('#shade').classList.toggle('open', open);
+  document.documentElement.classList.toggle('menu-open', open);
+  $('#menubtn').setAttribute('aria-expanded', String(open));
+  // while it is open, nothing behind it can be tabbed to
+  document.querySelector('.main').inert = open; document.querySelector('.topbar').inert = open;
+  if (open) $('#menuclose').focus({ preventScroll: true });
+  else if (was) $('#menubtn').focus({ preventScroll: true });
+}
+const closeMenu = () => { if (side.classList.contains('open')) setMenu(false); };
+$('#menubtn').onclick = () => setMenu(true);
+$('#menuclose').onclick = $('#shade').onclick = closeMenu;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+small.addEventListener('change', closeMenu);
+(function swipe() {
+  let x = null, y = 0;
+  side.addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+  side.addEventListener('touchend', e => {
+    if (x === null) return;
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; x = null;
+    if (dx < -60 && Math.abs(dx) > Math.abs(dy) * 1.5) closeMenu();
+  }, { passive: true });
+})();
+$('#signout2').onclick = () => $('#signout').click();
+
 /* ------------------------------------------------------------------ tabs */
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-  t.scrollIntoView({ block: 'nearest', inline: 'center' });
-  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+  closeMenu(); scrollTo(0, 0);
+  document.querySelectorAll('.tab').forEach(x => x === t ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.panel));
   if (t.dataset.panel === 'library') loadLibrary();
   if (t.dataset.panel === 'hero') loadHero();
@@ -933,7 +1017,8 @@ let MSGS = [], mfilter = 'inbox';
 async function countUnread() {
   const { count, error } = await sb.from('messages').select('id', { count: 'exact', head: true }).eq('is_read', false).eq('archived', false);
   if (error) return;
-  $('#unread').textContent = count; $('#unread').hidden = !count;
+  ['#unread', '#unread2'].forEach(q => { $(q).textContent = count; $(q).hidden = !count; });
+  $('#menubtn').setAttribute('aria-label', 'Open menu' + (count ? ', ' + count + ' unread' : ''));
   document.title = (count ? '(' + count + ') ' : '') + 'Lens by N — Studio';
 }
 async function loadMessages() {
@@ -1007,7 +1092,7 @@ async function boot() {
   if (!user) return;
   $('#login').hidden = true;
   $('#app').hidden = false;
-  $('#who').textContent = user.email;
+  $('#who').textContent = $('#who2').textContent = user.email;
   await checkAccess(user);
   loadLibrary(); loadSite(); countUnread();
 }
