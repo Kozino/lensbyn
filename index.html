@@ -329,6 +329,8 @@ footer{background:var(--wine);color:var(--cream);padding-block:40px max(22px,env
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:28px;padding-top:16px;border-top:1px solid rgba(250,246,241,.18);font-size:13px;color:rgba(250,246,241,.66)}
 .foot-social{display:flex;flex-wrap:wrap;gap:2px 22px}
 .foot-social a{padding:0}
+.credit a{color:var(--cream);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(250,246,241,.4)}
+.credit a:hover{text-decoration-color:currentColor}
 @media(max-width:560px){.foot{gap:20px}.foot-brand img{height:46px}}
 
 /* menu ------------------------------------------------------------------- */
@@ -599,6 +601,7 @@ dialog#box::backdrop{background:rgba(15,5,9,.96)}
     <div class="foot-base">
       <span>© <span id="yr"></span> Lens by N</span>
       <div class="foot-social" data-socials></div>
+      <span class="credit">Built by <a href="https://dekozinotechnologies.com" target="_blank" rel="noopener">Engr. Latino</a></span>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
