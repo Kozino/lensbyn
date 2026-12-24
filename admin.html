@@ -293,6 +293,7 @@ textarea{resize:vertical;min-height:80px}
       <button class="tab" type="button" data-panel="text">Site text</button>
       <button class="tab" type="button" data-panel="services">Services</button>
       <button class="tab" type="button" data-panel="contact">Contact &amp; socials</button>
+      <button class="tab" type="button" data-panel="password">Password</button>
       <div class="sidefoot">
         <span class="mail" id="who2"></span>
         <a class="btn ghost" href="index.html" target="_blank" rel="noopener">View site ↗</a>
@@ -398,6 +399,22 @@ textarea{resize:vertical;min-height:80px}
         <div class="rows" id="svcrows"></div>
         <button class="btn ghost sm" type="button" id="svcadd" style="margin-top:14px">Add a service</button>
         <div class="savebar" data-save="services"></div>
+      </section>
+
+      <!-- PASSWORD -->
+      <section class="panel" id="p-password">
+        <h2>Password</h2>
+        <p class="lead">Change the password you use to sign in here. Any other phone or computer that is signed in will be signed out.</p>
+        <form class="fs" id="pwform" style="max-width:460px">
+          <input type="email" id="pwuser" autocomplete="username" readonly hidden>
+          <label class="field"><span>Current password</span><input id="pwold" type="password" required autocomplete="current-password"></label>
+          <label class="field"><span>New password</span><input id="pwnew" type="password" required minlength="8" maxlength="72" autocomplete="new-password"><small>At least 8 characters. A few unrelated words together are strong and easy to remember.</small></label>
+          <label class="field"><span>New password again</span><input id="pwagain" type="password" required maxlength="72" autocomplete="new-password"></label>
+          <label class="tog" style="margin:4px 0 18px"><input type="checkbox" id="pwshow">Show passwords</label>
+          <button class="btn" id="pwbtn">Change password</button>
+          <div class="err" id="pwerr" role="alert"></div>
+          <div class="ok" id="pwok" role="status" style="margin-top:0"></div>
+        </form>
       </section>
 
       <!-- CONTACT -->
@@ -1086,12 +1103,45 @@ setInterval(() => {
   if ($('#p-messages').classList.contains('on')) loadMessages(); else countUnread();
 }, 60000);
 
+/* ------------------------------------------------------- password */
+const pwShow = on => ['#pwold', '#pwnew', '#pwagain'].forEach(q => { $(q).type = on ? 'text' : 'password'; });
+$('#pwshow').onchange = e => pwShow(e.target.checked);
+$('#pwform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const old = $('#pwold').value, next = $('#pwnew').value, err = $('#pwerr'), ok = $('#pwok'), btn = $('#pwbtn');
+  err.textContent = ok.textContent = '';
+  if (next.length < 8) { err.textContent = 'The new password needs at least 8 characters.'; return; }
+  if (next !== $('#pwagain').value) { err.textContent = 'The two new passwords are not the same.'; return; }
+  if (next === old) { err.textContent = 'The new password is the same as the current one.'; return; }
+  btn.disabled = true; btn.textContent = 'Changing…';
+  try {
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) throw new Error('You have been signed out. Reload the page and sign in again.');
+    // prove it is her, not someone holding an unlocked phone
+    const check = await sb.auth.signInWithPassword({ email: user.email, password: old });
+    if (check.error) {
+      throw new Error(check.error.message === 'Invalid login credentials' ? 'The current password is not right.' : check.error.message);
+    }
+    const { error } = await sb.auth.updateUser({ password: next, current_password: old });
+    if (error) {
+      throw new Error(error.code === 'same_password' ? 'The new password is the same as the current one.'
+        : error.code === 'weak_password' ? 'That password is too easy to guess. Try a longer one.' : error.message);
+    }
+    e.target.reset(); pwShow(false);
+    const out = await sb.auth.signOut({ scope: 'others' });
+    ok.textContent = 'Password changed. Use the new one next time you sign in.' +
+      (out.error ? ' Other devices could not be signed out, so sign out on them yourself.' : '');
+  } catch (ex) { err.textContent = ex.message || 'Could not change the password.'; }
+  btn.disabled = false; btn.textContent = 'Change password';
+});
+
 /* ------------------------------------------------------------------ boot */
 async function boot() {
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return;
   $('#login').hidden = true;
   $('#app').hidden = false;
+  $('#pwuser').value = user.email;
   $('#who').textContent = $('#who2').textContent = user.email;
   await checkAccess(user);
   loadLibrary(); loadSite(); countUnread();
